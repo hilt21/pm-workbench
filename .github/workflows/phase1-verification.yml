@@ -1,0 +1,51 @@
+name: Phase 1 verification
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: phase1-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Resolve candidate dependency lock
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Engine native tests
+        run: npm run test:offline
+      - name: Vitest and schema parity
+        run: npm test
+      - name: Verify production review gate
+        run: |
+          if npm run build > gate.log 2>&1; then
+            cat gate.log
+            exit 1
+          fi
+          cat gate.log
+          grep -F 'Unapproved knowledge:' gate.log
+      - name: Build development review preview
+        run: PMW_REVIEW_PREVIEW=1 npm run build
+      - name: Install test browser
+        run: npx playwright install --with-deps chromium
+      - name: Browser / CLI contract
+        run: npm run test:e2e
+      - name: Preserve minimal evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase1-evidence
+          path: |
+            package-lock.json
+            gate.log
+            test-results/evm-mobile.png
+          if-no-files-found: ignore
+          retention-days: 1
