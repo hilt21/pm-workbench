@@ -26,7 +26,8 @@ test('reference and tool are keyboard accessible on the project base path', asyn
   await page.goto(home);
   await page.getByRole('link', { name: '查询挣值管理' }).press('Enter');
   await expect(page).toHaveURL(`${home}reference/earned-value-management/`);
-  await expect(page.getByText('开发审核预览，禁止正式发布。')).toBeVisible();
+  const expectedReviewBanners = process.env.PMW_REVIEW_PREVIEW === '0' ? 0 : 1;
+  await expect(page.getByText('开发审核预览，禁止正式发布。')).toHaveCount(expectedReviewBanners);
   await page.getByRole('link', { name: '打开 EVM 工具' }).press('Enter');
   await expect(page).toHaveURL(tool);
   await expect(page.getByRole('heading', { name: /EVM Calculator/ })).toBeVisible();

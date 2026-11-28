@@ -3,7 +3,7 @@
 项目管理知识库与实践工作台，面向项目经理、工程师、知识工作者和 AI Agent。独立项目，无 PMI 官方认可或背书。
 
 ## Status
-Phase 0 已批准。Phase 1 验收进度、待审核项和复现证据见 [PHASE1.md](evidence/PHASE1.md)。
+Phase 0 已批准。Phase 1 的 9 项验收已通过，PR #1 待合并审批。[验收记录](evidence/PHASE1.md) · [PR #1](https://github.com/hilt21/pm-workbench/pull/1)
 
 Approved: `hilt21/pm-workbench`; Astro + Starlight + Vue + TypeScript; local-first / GitHub Pages; code MIT, original educational content CC BY 4.0 (third-party material excluded); Chinese default with English terminology.
 
@@ -23,6 +23,13 @@ npm run test:e2e
 ```
 
 审核预览输出到 `dist-review/`。用 `PMW_REVIEW_PREVIEW=1 npm run preview` 在本机打开 `/pm-workbench/`。正式构建使用 `npm run build`，审核通过后输出到 `dist/`。EVM 输入保留在页面内存中，刷新恢复示例。
+
+使用相同浏览器测试复核正式包。
+
+```sh
+ASTRO_TELEMETRY_DISABLED=1 PMW_REVIEW_PREVIEW=0 npm run build
+PMW_REVIEW_PREVIEW=0 npm run test:e2e
+```
 
 ## CLI 与 Agent
 

@@ -2,7 +2,7 @@
 id: earned-value-management
 title: 挣值管理 (Earned Value Management)
 version: 0.1.0
-reviewStatus: in_review
+reviewStatus: approved
 tool: evm-calculator
 sources:
   - https://www.pmi.org/standards/earned-value-management
