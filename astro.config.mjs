@@ -13,6 +13,7 @@ export default defineConfig({
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },
       sidebar: [
         { label: '知识地图', link: '/map/' },
+        { label: '工具', link: '/tools/' },
         { label: 'Reference / 方法', collapsed: true, items: [{ autogenerate: { directory: 'reference' } }] },
       ],
     }),

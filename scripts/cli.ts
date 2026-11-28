@@ -1,15 +1,48 @@
-import {readFileSync} from 'node:fs';
-import {EvmInputSchema,runEvm} from '../schemas/evm.ts';
-import {error} from '../engine/evm.ts';
+import { readFileSync } from 'node:fs';
+import { error } from '../engine/evm.ts';
+import { findTool, toolMetadata, toolRegistry } from '../tools/registry.ts';
 import { evmTool } from './evm-tool.ts';
-const args=process.argv.slice(2);
-function output(value:unknown,code=0){console.log(JSON.stringify(value));process.exitCode=code;}
-try{
- if(args.join(' ')==='list --json')output({tools:[evmTool.id]});
- else if(args.join(' ')===`describe ${evmTool.id} --json`)output(evmTool);
- else if(args.length===5&&['run','validate'].includes(args[0])&&args[1]===(args[0]==='run'?evmTool.id:evmTool.inputSchema)&&args[2]==='--input'&&args[4]==='--json'){
-  let raw:unknown;try{raw=JSON.parse(readFileSync(args[3]==='-'?0:args[3],'utf8'));}catch{output(error('INVALID_INPUT','Cannot read or parse input JSON'),2);process.exit();}
-  if(args[0]==='validate'){const parsed=EvmInputSchema.safeParse(raw);output(parsed.success?{ok:true,validation:{code:'PASS'}}:error('INVALID_INPUT','Input schema mismatch'),parsed.success?0:2);}
-  else{const result=runEvm(raw);output(result,result.ok?0:2);}
- }else output(error('USAGE','See README for CLI syntax'),2);
-}catch(e){console.error(e instanceof Error?e.message:'Runtime error');output(error('RUNTIME_ERROR','Execution failed'),1);}
+
+function output(value: unknown, code = 0) {
+  console.log(JSON.stringify(value));
+  process.exitCode = code;
+}
+
+function execute(args: string[]) {
+  const [command, target, flag, inputPath, format] = args;
+  if (args.length === 2 && command === 'list' && target === '--json') {
+    return output({ tools: toolRegistry.map(tool => tool.id) });
+  }
+  const tool = command === 'validate'
+    ? toolRegistry.find(entry => entry.inputSchema === target || entry.outputSchema === target)
+    : findTool(target);
+  if (tool && args.length === 3 && command === 'describe' && flag === '--json') {
+    return output(tool.id === evmTool.id ? evmTool : toolMetadata(tool));
+  }
+  if (!tool || args.length !== 5 || !['run', 'validate'].includes(command) || flag !== '--input' || format !== '--json') {
+    return output(error('USAGE', 'See README for CLI syntax'), 2);
+  }
+
+  let raw: unknown;
+  try {
+    raw = JSON.parse(readFileSync(inputPath === '-' ? 0 : inputPath, 'utf8'));
+  } catch {
+    return output(error('INVALID_INPUT', 'Cannot read or parse input JSON'), 2);
+  }
+  if (command === 'validate') {
+    const schema = target === tool.outputSchema ? tool.resultSchema : tool.schema;
+    const result = schema.safeParse(raw);
+    return result.success
+      ? output({ ok: true, validation: { code: 'PASS' } })
+      : output(error('INVALID_INPUT', 'Input schema mismatch'), 2);
+  }
+  const result = tool.run(raw);
+  return output(result, result.ok ? 0 : 2);
+}
+
+try {
+  execute(process.argv.slice(2));
+} catch (cause) {
+  console.error(cause instanceof Error ? cause.message : 'Runtime error');
+  output(error('RUNTIME_ERROR', 'Execution failed'), 1);
+}

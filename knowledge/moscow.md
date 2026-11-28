@@ -7,6 +7,7 @@ category: business-analysis
 aliases: ["MoSCoW","MoSCoW prioritization","需求优先级","Must Should Could"]
 lifecycle: ["planning","delivery"]
 approaches: ["predictive","adaptive","hybrid"]
+tool: moscow-prioritization
 reviewStatus: approved
 related: ["product-backlog","business-case","acceptance-criteria"]
 sources:

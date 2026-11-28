@@ -1,0 +1,22 @@
+---
+import ToolPage from '../../layouts/ToolPage.astro';
+import ToolWorkbench from '../../components/ToolWorkbench.vue';
+import { toolMetadata, toolRegistry } from '../../../tools/registry.ts';
+import toolExamples from '../../../fixtures/tool-examples.json';
+
+export function getStaticPaths() {
+  const examples: Record<string, unknown> = toolExamples;
+  return toolRegistry.filter(tool => tool.id !== 'evm-calculator').map(tool => ({
+    params: { tool: tool.slug },
+    props: { tool: toolMetadata(tool), example: examples[tool.id] },
+  }));
+}
+
+const { tool, example } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<ToolPage title={tool.title}>
+  <p>{tool.description}</p>
+  <p><a href={base + '/reference/' + tool.methodId + '/'}>查看方法与来源</a></p>
+  <ToolWorkbench client:load toolId={tool.id} example={example} />
+</ToolPage>

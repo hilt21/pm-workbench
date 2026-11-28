@@ -1,10 +1,11 @@
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { z } from 'zod';
-import { EvmInputSchema } from '../schemas/evm.ts';
 import { knowledgeEntrySchema, knowledgeMappingsSchema, sourceRegistrySchema } from '../schemas/knowledge.ts';
 import type { KnowledgeEntry } from '../schemas/knowledge.ts';
-import { evmTool } from './evm-tool.ts';
+import { findTool, toolMetadata, toolRegistry } from '../tools/registry.ts';
+import evmExample from '../fixtures/evm-01.json' with { type: 'json' };
+import toolExamples from '../fixtures/tool-examples.json' with { type: 'json' };
 
 const preview = process.env.PMW_REVIEW_PREVIEW === '1';
 const base = '/pm-workbench';
@@ -38,7 +39,11 @@ for (const name of readdirSync('knowledge').filter(name => name.endsWith('.md'))
   if (!preview && meta.reviewStatus !== 'approved') {
     throw Error('Unapproved knowledge: ' + meta.id + '. Use PMW_REVIEW_PREVIEW=1 for local review only.');
   }
-  if (meta.tool && meta.tool !== evmTool.id) throw Error('Unknown tool ' + meta.tool + ' in ' + meta.id);
+  if (meta.tool) {
+    const tool = findTool(meta.tool);
+    if (!tool) throw Error('Unknown tool ' + meta.tool + ' in ' + meta.id);
+    if (tool.methodId !== meta.id) throw Error('Tool method mismatch: ' + meta.tool + ' in ' + meta.id);
+  }
 
   for (const { sourceId } of meta.sources) requireSource(sourceId, !preview);
   entries.set(meta.id, { meta, body });
@@ -110,7 +115,8 @@ for (const { meta, body } of entries.values()) {
   catalog.push(publicEntry);
   const banner = preview ? '**开发审核预览，禁止正式发布。**\n\n' : '';
   const aliases = '术语与别名 · ' + [...meta.aliases, meta.id].join(' · ');
-  const toolLink = meta.tool ? '[打开 EVM 工具](' + base + '/tools/evm/)\n\n' : '';
+  const tool = meta.tool && findTool(meta.tool);
+  const toolLink = tool ? '[打开 ' + (tool.id === 'evm-calculator' ? 'EVM 工具' : tool.title) + '](' + base + '/tools/' + tool.slug + '/)\n\n' : '';
   const references = citations.map(citation =>
     '- [' + citation.title + '](' + citation.url + ') · ' + citation.locator).join('\n');
   const linkedIds = [...new Set([...meta.related, ...meta.dependsOn])];
@@ -123,15 +129,25 @@ for (const { meta, body } of entries.values()) {
   writeJson('methods/' + meta.id + '.json', { ...publicEntry, body, preview });
 }
 
-writeJson('index.json', { schemaVersion: '1.1.0', preview, methods: catalog, mappings: visibleMappings, tools: [evmTool.id] });
+writeJson('index.json', { schemaVersion: '1.1.0', preview, methods: catalog, mappings: visibleMappings, tools: toolRegistry.map(tool => tool.id) });
 writeJson('sources.json', Object.fromEntries([...visibleSources].sort().map(id => [id, requireSource(id)])));
 writeJson('schemas/knowledge-entry.json', z.toJSONSchema(knowledgeEntrySchema, { target: 'draft-2020-12', io: 'input' }));
-writeJson('schemas/' + evmTool.inputSchema + '.json', z.toJSONSchema(EvmInputSchema, { target: 'draft-2020-12' }));
-writeJson('tools/' + evmTool.id + '.json', {
-  ...evmTool,
-  schema: '../schemas/' + evmTool.inputSchema + '.json',
-  cli: 'npm run --silent pmw -- run ' + evmTool.id + ' --input <path> --json',
-  preview,
-});
+const examples: Record<string, unknown> = { 'evm-calculator': evmExample, ...toolExamples };
+for (const tool of toolRegistry) {
+  const example = examples[tool.id];
+  const result = tool.run(example);
+  if (!result.ok || !tool.resultSchema.safeParse(result).success) throw Error('Invalid tool example: ' + tool.id);
+  writeJson('schemas/' + tool.outputSchema + '.json', z.toJSONSchema(tool.resultSchema, { target: 'draft-2020-12', io: 'input' }));
+  writeJson('schemas/' + tool.inputSchema + '.json', z.toJSONSchema(tool.schema, { target: 'draft-2020-12', io: 'input' }));
+  writeJson('tools/' + tool.id + '.json', {
+    ...toolMetadata(tool),
+    href: base + '/tools/' + tool.slug + '/',
+    schema: '../schemas/' + tool.inputSchema + '.json',
+    resultSchema: '../schemas/' + tool.outputSchema + '.json',
+    cli: 'npm run --silent pmw -- run ' + tool.id + ' --input <path> --json',
+    example,
+    preview,
+  });
+}
 writeFileSync('public/llms.txt', '# PM Workbench\n' + (preview ? 'Review preview; not approved for production.\n' : '') +
   'Index: ' + base + '/api/v1/index.json\nRepository: https://github.com/hilt21/pm-workbench\n');

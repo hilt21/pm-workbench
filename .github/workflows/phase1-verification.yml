@@ -1,7 +1,7 @@
 name: PM Workbench verification
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'phase2/**', 'phase3/**', 'phase4/**', 'phase5/**']
 permissions:
   contents: read
 concurrency:

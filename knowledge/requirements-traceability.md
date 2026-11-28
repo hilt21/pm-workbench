@@ -7,6 +7,7 @@ category: business-analysis
 aliases: ["RTM","Requirements traceability","需求追溯矩阵","Traceability matrix"]
 lifecycle: ["planning","delivery","monitoring"]
 approaches: ["predictive","adaptive","hybrid"]
+tool: rtm-builder
 reviewStatus: approved
 related: ["requirements-classification","requirements-validation","acceptance-criteria","change-control"]
 sources:

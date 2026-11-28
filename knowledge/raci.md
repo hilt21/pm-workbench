@@ -7,6 +7,7 @@ category: fundamentals
 aliases: ["RACI","Responsibility Assignment Matrix","角色职责矩阵"]
 lifecycle: ["initiation","planning","delivery"]
 approaches: ["predictive","adaptive","hybrid"]
+tool: raci-builder
 reviewStatus: approved
 related: ["project-charter","stakeholder-analysis","work-breakdown-structure"]
 sources:

@@ -7,6 +7,7 @@ category: fundamentals
 aliases: ["Stakeholder analysis","干系人分析","权力利益矩阵"]
 lifecycle: ["initiation","planning","delivery"]
 approaches: ["predictive","adaptive","hybrid"]
+tool: stakeholder-matrix
 reviewStatus: approved
 related: ["project-charter","requirements-elicitation","raci"]
 sources:

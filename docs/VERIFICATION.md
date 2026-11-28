@@ -1,6 +1,6 @@
 # Verification contract | Phase 1 and MVP
 
-Current results and reproduction steps are recorded in [PHASE1.md](../evidence/PHASE1.md) and [PHASE2.md](../evidence/PHASE2.md).
+Current results and reproduction steps are recorded in [PHASE1.md](../evidence/PHASE1.md), [PHASE2.md](../evidence/PHASE2.md) and [PHASE3.md](../evidence/PHASE3.md).
 
 ## 1. Phase 1 EVM walking skeleton
 

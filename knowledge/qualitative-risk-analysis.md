@@ -7,6 +7,7 @@ category: predictive
 aliases: ["Qualitative risk analysis","风险矩阵","概率影响矩阵"]
 lifecycle: ["planning","monitoring"]
 approaches: ["predictive","hybrid"]
+tool: risk-matrix
 reviewStatus: approved
 related: ["risk-identification","risk-response"]
 sources:
