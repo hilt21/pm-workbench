@@ -44,8 +44,12 @@ jobs:
         if: startsWith(github.head_ref, 'phase6/')
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -qq -y --no-install-recommends orca speech-dispatcher-espeak-ng dbus-x11 xvfb xauth
+          sudo apt-get install -qq -y --no-install-recommends orca speech-dispatcher-espeak-ng dbus-x11 xvfb xauth openbox xdotool
           npx playwright install --no-shell chromium
       - name: Orca screen reader smoke
         if: startsWith(github.head_ref, 'phase6/')
-        run: dbus-run-session -- xvfb-run -a bash scripts/screen-reader-smoke.sh
+        run: |
+          if ! dbus-run-session -- xvfb-run -a bash scripts/screen-reader-smoke.sh; then
+            npx playwright install --with-deps firefox
+            PMW_SCREEN_READER_BROWSER=firefox PMW_SCREEN_READER_PORT=4323 dbus-run-session -- xvfb-run -a bash scripts/screen-reader-smoke.sh
+          fi

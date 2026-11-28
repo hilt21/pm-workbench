@@ -1,30 +1,51 @@
-import assert from 'node:assert/strict';
-import { chromium } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import { chromium, firefox } from '@playwright/test';
 
-const browser = await chromium.launch({
-  headless: false,
-  args: ['--force-renderer-accessibility', '--disable-dev-shm-usage'],
-});
+const browserName = process.env.PMW_SCREEN_READER_BROWSER ?? 'chromium';
+const browser = browserName === 'firefox'
+  ? await firefox.launch({ headless: false, firefoxUserPrefs: { 'accessibility.force_disabled': -1 } })
+  : await chromium.launch({
+      headless: false,
+      args: ['--force-renderer-accessibility', '--disable-dev-shm-usage'],
+    });
+
+function nativeKey(key) {
+  execFileSync('xdotool', ['key', '--clearmodifiers', key], { timeout: 5000 });
+}
+
+async function activate(page) {
+  await page.bringToFront();
+  const windows = execFileSync('xdotool', ['search', '--sync', '--onlyvisible', '--name', 'PM Workbench'], {
+    encoding: 'utf8', timeout: 8000,
+  }).trim().split('\n');
+  const windowId = windows.at(-1);
+  execFileSync('xdotool', ['windowactivate', '--sync', windowId], { timeout: 5000 });
+  execFileSync('xdotool', ['windowfocus', '--sync', windowId], { timeout: 5000 });
+  await page.waitForTimeout(850);
+}
+
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  const base = 'http://127.0.0.1:4322/pm-workbench/';
+  const base = 'http://127.0.0.1:' + (process.env.PMW_SCREEN_READER_PORT ?? '4322') + '/pm-workbench/';
   await page.goto(base + 'tools/pert-estimation/');
+  await activate(page);
   await page.getByRole('spinbutton', { name: '乐观值' }).focus();
   await page.waitForTimeout(1000);
-  await page.keyboard.press('Tab');
-  assert.equal(await page.getByRole('spinbutton', { name: '最可能值' }).evaluate(node => node === document.activeElement), true);
+  nativeKey('Tab');
+  await page.locator('#tool-input-mostLikely:focus').waitFor({ timeout: 5000 });
   await page.waitForTimeout(1000);
   const save = page.getByRole('button', { name: '保存输入', exact: true });
   await save.focus();
   await page.waitForTimeout(850);
-  await page.keyboard.press('Enter');
+  nativeKey('Return');
   await page.getByText('输入已保存在此浏览器。', { exact: true }).waitFor();
   await page.waitForTimeout(1000);
 
   await page.goto(base + 'playbooks/project-initiation/');
+  await activate(page);
   await page.getByRole('textbox', { name: '工作区名称' }).focus();
   await page.waitForTimeout(1000);
-  await page.keyboard.press('Tab');
+  nativeKey('Tab');
   await page.waitForTimeout(850);
 } finally {
   await browser.close();

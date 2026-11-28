@@ -39,4 +39,4 @@ PMW_REVIEW_PREVIEW=0 npm run test:e2e
 npm audit
 ```
 
-原生读屏复现使用安装了 Orca、Speech Dispatcher、D-Bus 和 Xvfb 的 Linux，在正式构建后安装完整 Chromium，再运行 `dbus-run-session -- xvfb-run -a bash scripts/screen-reader-smoke.sh`。[WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Orca](https://help.gnome.org/orca/introduction.html)
+原生读屏复现使用安装了 Orca、Speech Dispatcher、D-Bus、Xvfb、Openbox 和 xdotool 的 Linux，在正式构建后安装完整 Chromium，再运行 `dbus-run-session -- xvfb-run -a bash scripts/screen-reader-smoke.sh`。若 Chromium 未通过，CI 使用原生 Firefox 重复同一检查。[WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Orca](https://help.gnome.org/orca/introduction.html)
