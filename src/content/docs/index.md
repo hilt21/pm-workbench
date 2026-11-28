@@ -1,6 +1,7 @@
 ---
 title: PM Workbench
+pagefind: false
 ---
-查找项目管理方法，使用挣值管理工具核对项目成本与进度。
+按知识领域、生命周期或交付方式查找方法，也可以直接搜索术语和缩写。
 
-[查询挣值管理](/pm-workbench/reference/earned-value-management/) · [EVM 工具](/pm-workbench/tools/evm/)
+[知识地图](/pm-workbench/map/) · [工具](/pm-workbench/tools/) · [Playbooks](/pm-workbench/playbooks/) · [查询挣值管理](/pm-workbench/reference/earned-value-management/) · [EVM 工具](/pm-workbench/tools/evm/)

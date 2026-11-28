@@ -8,7 +8,7 @@
   "scripts": {
     "generate": "node scripts/generate.ts",
     "dev": "npm run generate && astro dev",
-    "build": "npm run generate && astro build",
+    "build": "npm run generate && astro build && node scripts/stage-notices.mjs",
     "preview": "astro preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -30,6 +30,7 @@
     "vitest": "4.1.12",
     "@playwright/test": "1.56.1",
     "ajv": "8.20.0",
+    "axe-core": "4.14.1",
     "@types/node": "22.18.12"
   }
 }

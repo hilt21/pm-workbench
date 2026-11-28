@@ -1,0 +1,340 @@
+pmi-evm-standard:
+  title: "The Standard for Earned Value Management"
+  publisher: "PMI"
+  edition: "February 2020"
+  url: https://www.pmi.org/standards/earned-value-management
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Overview"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+pmi-evm-explainer:
+  title: "Earned Value Management: Reading the Numbers"
+  publisher: "PMI"
+  edition: "2026 article"
+  url: https://www.pmi.org/blog/earned-value-management
+  publicationDate: "2026-08-31"
+  accessedAt: "2026-11-28"
+  locator: "EVM formulas and terms; forecasting the final cost"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+pmi-earned-schedule:
+  title: "The Earned Schedule"
+  publisher: "PMI Learning Library"
+  edition: "Conference paper"
+  url: https://www.pmi.org/learning/library/evm-cpm-evaluate-project-performance-6355
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Variances, performance indices and forecasting"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+doe-evm:
+  title: "Earned Value Management"
+  publisher: "US Department of Energy"
+  edition: "Web overview"
+  url: https://www.energy.gov/projectmanagement/earned-value-management
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "About EVM"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+doe-evms-gold-card:
+  title: "DOE EVMS Gold Card"
+  publisher: "US Department of Energy"
+  edition: "2019-07-10"
+  url: https://www.energy.gov/documents/doe-evms-gold-card-20190710pdf
+  publicationDate: "2019-07-10"
+  accessedAt: "2026-11-28"
+  locator: "Variances and performance indices"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+doe-evms-guide:
+  title: "Integrated Project Management Using an Earned Value Management System"
+  publisher: "US Department of Energy"
+  edition: "DOE G 413.3-10B"
+  url: https://www.energy.gov/documents/integrated-project-management-using-earned-value-management-system
+  publicationDate: "2022-04-20"
+  accessedAt: "2026-11-28"
+  locator: "Page 46, CPI cumulative method"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+nasa-ppc-glossary:
+  title: "PP&C Glossary"
+  publisher: "NASA"
+  edition: "Web glossary"
+  url: https://www.nasa.gov/ocfo/ppc-corner/ppc-glossary/
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "EVM, CPI and SPI entries"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+nasa-evm-tutorial:
+  title: "EVM Tutorial"
+  publisher: "NASA"
+  edition: "Web tutorial"
+  url: https://www.nasa.gov/ocfo/ppc-corner/evm/tutorial/
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "EVM concepts and application"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+pmi-pmbok-8:
+  title: "PMBOK Guide"
+  publisher: "PMI"
+  edition: "Eighth Edition (2025)"
+  url: https://www.pmi.org/standards/pmbok
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Public overview and What You'll Learn"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+pmi-pmp-eco-2026:
+  title: "PMP Examination Content Outline"
+  publisher: "PMI"
+  edition: "July 2026"
+  url: https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Domain II, printed pages 9–10"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+pmi-capm-eco-2023:
+  title: "CAPM Exam Content Outline"
+  publisher: "PMI"
+  edition: "2023"
+  url: https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/capm20ecofinal.pdf
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Domains 2–4, printed pages 8–10"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+pmi-charter:
+  title: "Project Charter: What It Is and How to Write One"
+  publisher: "PMI"
+  edition: "Web article"
+  url: https://www.pmi.org/blog/project-charter
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Purpose and contents of a project charter"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+pmi-scope-baseline:
+  title: "PMBOK Guide Sixth Edition Errata"
+  publisher: "PMI"
+  edition: "Sixth Edition, fourth printing errata"
+  url: https://www.pmi.org/-/media/pmi/documents/public/pdf/pmbok-standards/pmbok-guide-6th-edition-errata-4th-printing.pdf
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Section 5.4.3.1, Scope Baseline"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+pmi-estimating:
+  title: "Leveraging the New Practice Standard for Project Estimating"
+  publisher: "PMI Learning Library"
+  edition: "Conference paper"
+  url: https://www.pmi.org/learning/library/leveraging-new-practice-standard-project-estimating-6222
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "3-Point Technique and PERT standard deviation"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+govs-002:
+  title: "Government Functional Standard GovS 002: Project Delivery"
+  publisher: "UK Government Project Delivery"
+  edition: "2.1"
+  url: https://projectdelivery.gov.uk/library-products/government-functional-standard-govs-002-project-delivery/
+  publicationDate: "2025-09-01"
+  accessedAt: "2026-11-28"
+  locator: "Principles, project management and planning and control"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+uk-green-book:
+  title: "The Green Book"
+  publisher: "HM Treasury"
+  edition: "2026"
+  url: https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Chapter 3, The Five Case Model"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+uk-raci:
+  title: "Global HR Design Principles"
+  publisher: "UK Government"
+  edition: "2024"
+  url: https://www.gov.uk/government/publications/global-hr-design/global-hr-design-principles-2024-html
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "RACI matrix role definitions"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+uk-stakeholder-mapping:
+  title: "Stakeholder Mapping"
+  publisher: "UK Government Analysis Function"
+  edition: "Web guidance"
+  url: https://analysisfunction.civilservice.gov.uk/policy-store/stakeholder-mapping/
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Power and interest matrix"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+gao-schedule:
+  title: "Schedule Assessment Guide"
+  publisher: "US Government Accountability Office"
+  edition: "GAO-16-89G"
+  url: https://www.gao.gov/assets/gao-16-89g.pdf
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Best Practices 1–10"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+gao-cost:
+  title: "Cost Estimating and Assessment Guide"
+  publisher: "US Government Accountability Office"
+  edition: "GAO-20-195G"
+  url: https://www.gao.gov/assets/gao-20-195g.pdf
+  publicationDate: "2020-03-12"
+  accessedAt: "2026-11-28"
+  locator: "WBS, cost estimating, and performance measurement baseline"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+nasa-systems-engineering:
+  title: "NASA Systems Engineering Handbook"
+  publisher: "NASA"
+  edition: "NASA/SP-2016-6105 Rev2"
+  url: https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Sections 4.1–4.2, 5.3–5.4, and 6.2–6.5"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+agile-manifesto:
+  title: "Principles behind the Agile Manifesto"
+  publisher: "Agile Manifesto authors"
+  edition: "2001"
+  url: https://agilemanifesto.org/principles.html
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Principles"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+scrum-guide:
+  title: "The Scrum Guide"
+  publisher: "Ken Schwaber and Jeff Sutherland"
+  edition: "November 2020"
+  url: https://scrumguides.org/scrum-guide.html
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Scrum Theory, Scrum Events and Scrum Artifacts"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+kanban-guide:
+  title: "The Kanban Guide"
+  publisher: "Kanban Guides"
+  edition: "May 2025"
+  url: https://kanbanguides.org/the-kanban-guide/
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Defining and Visualizing a Workflow, Flow Metrics"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+jeffries-three-cs:
+  title: "Essential XP: Card, Conversation, Confirmation"
+  publisher: "Ron Jeffries"
+  edition: "Author’s article"
+  url: https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Card, conversation and confirmation"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+agile-velocity:
+  title: "Velocity"
+  publisher: "Agile Alliance"
+  edition: "Glossary"
+  url: https://agilealliance.org/glossary/velocity/
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Definition, worked example and limitations"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+abc-moscow:
+  title: "What is MoSCoW Prioritization?"
+  publisher: "Agile Business Consortium"
+  edition: "Web guidance"
+  url: https://www.agilebusiness.org/resource/what-is-moscow-prioritization/
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Must, Should, Could and Won’t Have this time"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+iiba-standard:
+  title: "The Business Analysis Standard"
+  publisher: "IIBA"
+  edition: "Public KnowledgeHub edition"
+  url: https://www.iiba.org/knowledgehub/the-business-analysis-standard/
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "BACCM, knowledge areas and task navigation"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+iso-quality:
+  title: "Quality management principles"
+  publisher: "ISO"
+  edition: "PUB100080 booklet"
+  url: https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "QMP 1, 4, 5 and 6"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+asq-rca:
+  title: "Root Cause Analysis"
+  publisher: "ASQ"
+  edition: "Web reference"
+  url: https://asq.org/quality-resources/root-cause-analysis
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "Root cause analysis and its tools"
+  rightsStatus: reference-only
+  reviewStatus: reviewed
+
+asq-qms:
+  title: "What Is a Quality Management System?"
+  publisher: "ASQ"
+  edition: "Web reference"
+  url: https://asq.org/quality-resources/quality-management-system
+  publicationDate: null
+  accessedAt: "2026-11-28"
+  locator: "What Is a QMS and elements of a QMS"
+  rightsStatus: reference-only
+  reviewStatus: reviewed

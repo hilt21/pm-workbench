@@ -1,0 +1,28 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+import { readFileSync } from 'node:fs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const index = JSON.parse(readFileSync('public/api/v1/index.json', 'utf8'));
+const skills: { id: string; href: string | null }[] = index.skills.map((id: string) =>
+  JSON.parse(readFileSync('public/api/v1/skills/' + id + '.json', 'utf8')));
+---
+<ToolPage title="For Agents">
+  <p>通过结构化索引查找领域知识、工具和 Playbook。CLI 在调用方的 checkout 中执行。</p>
+  <ul>
+    <li><a href={base + '/llms.txt'}>llms.txt</a></li>
+    <li><a href={base + '/api/v1/index.json'}>知识、工具、Playbook 与 Skill 索引</a></li>
+    <li><a href="https://github.com/hilt21/pm-workbench">源仓库与安装步骤</a></li>
+  </ul>
+  <h2>Agent Skills</h2>
+  <ul>
+    {skills.map(skill => (
+      <li>
+        <a href={base + '/api/v1/skills/' + skill.id + '.json'}>{skill.id}</a>
+        {skill.href && <> · <a href={skill.href}>SKILL.md</a></>}
+      </li>
+    ))}
+  </ul>
+  <p>在仓库根目录安装锁定依赖后运行合成场景。CLI 的交付物进入待人工审核状态。</p>
+  <pre>npm run --silent pmw -- playbook project-initiation --example --json</pre>
+</ToolPage>

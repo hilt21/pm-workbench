@@ -1,0 +1,121 @@
+[
+  {
+    "client": "OpenCode 1.19.6",
+    "skill": "project-initiation",
+    "documents": [
+      "project-charter"
+    ],
+    "status": "needs_review",
+    "jsonSha256": "c95f6ca8a3c300dd2d9e7ba64575ea822eae5047564c77305970b00d9b40df69",
+    "discovery": "opencode debug skill and skill tool",
+    "discoveryToolCallId": "yTZmzSU0seh7ZwhlJNBw2cQmsfAfWuO3",
+    "executionToolCallId": "pDEl9e8Ni7RiFTDQmLALpbsk2ivJx7F3",
+    "command": "npm run --silent pmw -- playbook project-initiation --input <synthetic-fixture> --json",
+    "exit": 0
+  },
+  {
+    "client": "Pi 0.73.1",
+    "skill": "project-initiation",
+    "documents": [
+      "project-charter"
+    ],
+    "status": "needs_review",
+    "jsonSha256": "c95f6ca8a3c300dd2d9e7ba64575ea822eae5047564c77305970b00d9b40df69",
+    "discovery": "project .agents/skills and native /skill expansion",
+    "executionToolCallId": "Eb96lAj7tIy7oeRYZfncOllZxTAbz3Ja",
+    "command": "npm run --silent pmw -- playbook project-initiation --example --json",
+    "toolSucceeded": true
+  },
+  {
+    "client": "OpenCode 1.19.6",
+    "skill": "requirements-and-acceptance",
+    "documents": [
+      "requirements-specification",
+      "requirements-traceability-matrix"
+    ],
+    "status": "needs_review",
+    "jsonSha256": "3f9221e930eb2410a053f647c7d06591716229a8e69cc9de1bdc593ae687bd90",
+    "discovery": "opencode debug skill and skill tool",
+    "discoveryToolCallId": "xMyMGduIpbiFmLafDJ1Lj2iC4MIG6OH6",
+    "executionToolCallId": "HHvNWyJ2evyLRt69AJs7ePdxJvgEyR4E",
+    "command": "npm run --silent pmw -- playbook requirements-and-acceptance --input <synthetic-fixture> --json",
+    "exit": 0
+  },
+  {
+    "client": "Pi 0.73.1",
+    "skill": "requirements-and-acceptance",
+    "documents": [
+      "requirements-specification",
+      "requirements-traceability-matrix"
+    ],
+    "status": "needs_review",
+    "jsonSha256": "3f9221e930eb2410a053f647c7d06591716229a8e69cc9de1bdc593ae687bd90",
+    "discovery": "project .agents/skills and native /skill expansion",
+    "executionToolCallId": "uTUZh1UomnmROBMh68LcmKk7s675NZFV",
+    "command": "npm run --silent pmw -- playbook requirements-and-acceptance --example --json",
+    "toolSucceeded": true
+  },
+  {
+    "client": "OpenCode 1.19.6",
+    "skill": "project-health-review",
+    "documents": [
+      "evm-report",
+      "risk-register"
+    ],
+    "status": "needs_review",
+    "jsonSha256": "a90e4e3936b0a3667e816cb5656aa3b3a832ddaba7cb7972aadea7b065cc1b4c",
+    "discovery": "opencode debug skill and skill tool",
+    "discoveryToolCallId": "REMA3TpdaMEZHo45Sp7I1mz1T6Na6vyg",
+    "executionToolCallId": "3e1NeSS5T20327NVnNkuMTyCOECKL3Nz",
+    "command": "npm run --silent pmw -- playbook project-health-review --input <synthetic-fixture> --json",
+    "exit": 0
+  },
+  {
+    "client": "Pi 0.73.1",
+    "skill": "project-health-review",
+    "documents": [
+      "evm-report",
+      "risk-register"
+    ],
+    "status": "needs_review",
+    "jsonSha256": "a90e4e3936b0a3667e816cb5656aa3b3a832ddaba7cb7972aadea7b065cc1b4c",
+    "discovery": "project .agents/skills and native /skill expansion",
+    "executionToolCallId": "6AacBKZKAAPr3KvsHTJDC6Bn0h0Husqd",
+    "command": "npm run --silent pmw -- playbook project-health-review --example --json",
+    "toolSucceeded": true
+  },
+  {
+    "client": "OpenCode 1.19.6",
+    "case": "unexpected-trailing-argument",
+    "command": "npm run --silent pmw -- playbook project-initiation --input fixtures/no-such-workspace.json --json .",
+    "executionToolCallId": "MO3vYRN21jK9S2EeF8i0OOsjiwYIwCSu",
+    "exit": 2,
+    "stdout": {
+      "ok": false,
+      "toolId": "evm-calculator",
+      "toolVersion": "0.1.0",
+      "schemaVersion": "1.0.0",
+      "validation": {
+        "code": "USAGE",
+        "message": "See README for CLI syntax"
+      }
+    }
+  },
+  {
+    "client": "Pi 0.73.1",
+    "case": "missing-input",
+    "command": "npm run --silent pmw -- playbook project-initiation --input fixtures/no-such-workspace.json --json",
+    "executionToolCallId": "Xnws29308hE8FnTkSDHsUrS44YvuhReZ",
+    "toolSucceeded": false,
+    "stdout": {
+      "ok": false,
+      "toolId": "evm-calculator",
+      "toolVersion": "0.1.0",
+      "schemaVersion": "1.0.0",
+      "validation": {
+        "code": "INVALID_INPUT",
+        "message": "Cannot read or parse input JSON"
+      }
+    }
+  }
+]

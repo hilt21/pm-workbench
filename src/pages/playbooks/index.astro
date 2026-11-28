@@ -1,0 +1,14 @@
+---
+import ToolPage from '../../layouts/ToolPage.astro';
+import Workspaces from '../../components/Workspaces.vue';
+import { playbookRegistry } from '../../../playbooks/registry.ts';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<ToolPage title="Playbooks">
+  <ul>
+    {playbookRegistry.map(playbook => (
+      <li><a href={base + '/playbooks/' + playbook.id + '/'}>{playbook.title}</a> · {playbook.goal}</li>
+    ))}
+  </ul>
+  <Workspaces client:load />
+</ToolPage>

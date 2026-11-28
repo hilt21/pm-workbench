@@ -1,0 +1,127 @@
+- standardId: pmi-pmp-eco-2026
+  edition: "July 2026"
+  sectionLocator: "II.2 项目范围"
+  knowledgeId: work-breakdown-structure
+  relevance: related
+  rationale: "考纲要求分解范围，WBS 是一种可选做法。"
+  reviewStatus: approved
+
+- standardId: pmi-pmp-eco-2026
+  edition: "July 2026"
+  sectionLocator: "II.2 项目范围"
+  knowledgeId: scope-baseline
+  relevance: related
+  rationale: "范围基准为范围管理提供比较依据。"
+  reviewStatus: approved
+
+- standardId: pmi-pmp-eco-2026
+  edition: "July 2026"
+  sectionLocator: "II.6 财务管理"
+  knowledgeId: cost-baseline
+  relevance: related
+  rationale: "按时间分布的预算支持追踪支出与偏差。"
+  reviewStatus: approved
+
+- standardId: pmi-pmp-eco-2026
+  edition: "July 2026"
+  sectionLocator: "II.8 进度管理"
+  knowledgeId: schedule-baseline
+  relevance: direct
+  rationale: "任务列出建立进度基准和分析进度偏差。"
+  reviewStatus: approved
+
+- standardId: pmi-pmp-eco-2026
+  edition: "July 2026"
+  sectionLocator: "II.9 项目状态评估"
+  knowledgeId: earned-value-management
+  relevance: related
+  rationale: "挣值、成本和进度指标可用于评估项目状态。"
+  reviewStatus: approved
+
+- standardId: pmi-pmp-eco-2026
+  edition: "July 2026"
+  sectionLocator: "II.10 项目收尾"
+  knowledgeId: lessons-learned
+  relevance: direct
+  rationale: "任务将总结经验列入收尾活动。"
+  reviewStatus: approved
+
+- standardId: pmi-capm-eco-2023
+  edition: "2023"
+  sectionLocator: "2.2 计划进度"
+  knowledgeId: critical-path-method
+  relevance: direct
+  rationale: "任务明确要求应用关键路径法。"
+  reviewStatus: approved
+
+- standardId: pmi-capm-eco-2023
+  edition: "2023"
+  sectionLocator: "2.2 计划进度"
+  knowledgeId: earned-value-management
+  relevance: related
+  rationale: "考纲要求计算进度偏差，EVM 条目解释其中一种计算口径。"
+  reviewStatus: approved
+
+- standardId: pmi-capm-eco-2023
+  edition: "2023"
+  sectionLocator: "3.2 迭代计划"
+  knowledgeId: sprint-planning
+  relevance: related
+  rationale: "Sprint Planning 是迭代计划的一种实践。"
+  reviewStatus: approved
+
+- standardId: pmi-capm-eco-2023
+  edition: "2023"
+  sectionLocator: "4.3 需求获取"
+  knowledgeId: requirements-elicitation
+  relevance: direct
+  rationale: "任务要求按情境选择需求获取方法。"
+  reviewStatus: approved
+
+- standardId: pmi-capm-eco-2023
+  edition: "2023"
+  sectionLocator: "4.3 需求获取"
+  knowledgeId: user-story
+  relevance: direct
+  rationale: "任务把用户故事列为需要与场景匹配的方法。"
+  reviewStatus: approved
+
+- standardId: pmi-capm-eco-2023
+  edition: "2023"
+  sectionLocator: "4.3 需求获取"
+  knowledgeId: requirements-traceability
+  relevance: direct
+  rationale: "任务明确包含需求追溯矩阵。"
+  reviewStatus: approved
+
+- standardId: pmi-capm-eco-2023
+  edition: "2023"
+  sectionLocator: "4.3 需求获取"
+  knowledgeId: product-backlog
+  relevance: direct
+  rationale: "任务明确包含产品待办事项。"
+  reviewStatus: approved
+
+- standardId: pmi-capm-eco-2023
+  edition: "2023"
+  sectionLocator: "4.6 交付中的需求确认"
+  knowledgeId: acceptance-criteria
+  relevance: direct
+  rationale: "任务要求定义验收标准。"
+  reviewStatus: approved
+
+- standardId: pmi-pmbok-8
+  edition: "Eighth Edition (2025)"
+  sectionLocator: "What You'll Learn · Tailor for your context"
+  knowledgeId: tailoring
+  relevance: related
+  rationale: "公开概览提出按情境调整实践、工具和技术。"
+  reviewStatus: approved
+
+- standardId: pmi-pmbok-8
+  edition: "Eighth Edition (2025)"
+  sectionLocator: "What You'll Learn · Connect projects to organizational value"
+  knowledgeId: project-and-value
+  relevance: related
+  rationale: "公开概览提出使项目结果服务于组织目标和价值。"
+  reviewStatus: approved

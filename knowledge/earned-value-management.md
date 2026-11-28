@@ -1,18 +1,31 @@
 ---
 id: earned-value-management
 title: 挣值管理 (Earned Value Management)
+kind: method
 version: 0.1.0
+category: predictive
+aliases: ["EVM", "Earned value management", "挣值分析", "CPI", "SPI", "EAC"]
+lifecycle: ["monitoring"]
+approaches: ["predictive", "hybrid"]
 reviewStatus: approved
 tool: evm-calculator
 sources:
-  - https://www.pmi.org/standards/earned-value-management
-  - https://www.pmi.org/blog/earned-value-management
-  - https://www.pmi.org/learning/library/evm-cpm-evaluate-project-performance-6355
-  - https://www.energy.gov/projectmanagement/earned-value-management
-  - https://www.energy.gov/documents/doe-evms-gold-card-20190710pdf
-  - https://www.energy.gov/documents/integrated-project-management-using-earned-value-management-system
-  - https://www.nasa.gov/ocfo/ppc-corner/ppc-glossary/
-  - https://www.nasa.gov/ocfo/ppc-corner/evm/tutorial/
+  - sourceId: pmi-evm-standard
+    locator: Overview
+  - sourceId: pmi-evm-explainer
+    locator: EVM formulas and terms; forecasting the final cost
+  - sourceId: pmi-earned-schedule
+    locator: Variances and forecasting
+  - sourceId: doe-evm
+    locator: About EVM
+  - sourceId: doe-evms-gold-card
+    locator: Variances and performance indices
+  - sourceId: doe-evms-guide
+    locator: Page 46, CPI cumulative method
+  - sourceId: nasa-ppc-glossary
+    locator: EVM, CPI and SPI entries
+  - sourceId: nasa-evm-tutorial
+    locator: EVM concepts and application
 ---
 EVM 用计划价值（PV）、挣值（EV）、实际成本（AC）和完工预算（BAC）分析项目绩效。使用截至报告日期的累计 PV、EV 和 AC，并核对它们和 BAC 所对应的项目范围与基准。
 

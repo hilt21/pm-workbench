@@ -1,7 +1,7 @@
-name: Phase 1 verification
+name: PM Workbench verification
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'phase2/**', 'phase3/**', 'phase4/**', 'phase5/**']
 permissions:
   contents: read
 concurrency:
@@ -13,9 +13,12 @@ jobs:
     timeout-minutes: 12
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
+      PMW_REVIEW_PREVIEW: '0'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version-file: '.node-version'
       - name: Install locked dependencies
@@ -24,13 +27,60 @@ jobs:
         run: npm run test:offline
       - name: Vitest and schema parity
         run: npm test
-      - name: Verify publication guard and emitted schema
+      - name: Verify knowledge compiler and emitted schemas
         run: npm run test:content
-      - name: Build development review preview
-        run: PMW_REVIEW_PREVIEW=1 npm run build
+      - name: Build the approved catalog
+        run: npm run build
+      - name: Verify production bundle
+        if: startsWith(github.head_ref, 'phase6/')
+        run: node scripts/verify-release.mjs
       - name: Type check TypeScript adapters and engine
         run: npm run typecheck
       - name: Install test browser
         run: npx playwright install --with-deps --only-shell chromium
-      - name: Browser / CLI contract
+      - name: Browser, search and CLI contracts
         run: npm run test:e2e
+  native-screen-reader:
+    if: startsWith(github.head_ref, 'phase6/')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 12
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      PMW_REVIEW_PREVIEW: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: '.node-version'
+      - name: Build the same production catalog
+        run: |
+          npm ci
+          npm run build
+      - name: Set up supported native screen reader tooling
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y --no-install-recommends orca speech-dispatcher-espeak-ng dbus-x11 xvfb xauth
+          pmw_native_dir="$RUNNER_TEMP/pmw-native-reader"
+          mkdir -p "$pmw_native_dir"
+          cp scripts/screen-reader-smoke.mjs "$pmw_native_dir/screen-reader-smoke.spec.mjs"
+          cd "$pmw_native_dir"
+          npm init -y
+          npm install --save-exact --no-audit --no-fund --ignore-scripts @guidepup/guidepup@0.40.0 @guidepup/playwright@0.21.0 @guidepup/setup@0.29.3 @playwright/test@1.65.1
+          ./node_modules/.bin/guidepup setup --ci
+          ./node_modules/.bin/guidepup install
+          ./node_modules/.bin/playwright install --with-deps firefox
+          dpkg-query -W orca
+      - name: Check Orca announcements for the actual pages
+        run: |
+          ./node_modules/.bin/astro preview --host 127.0.0.1 --port 4322 --ignore-lock > "$RUNNER_TEMP/pmw-preview.log" 2>&1 &
+          pmw_preview_pid=$!
+          trap 'kill "$pmw_preview_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 25); do
+            if curl -fsS http://127.0.0.1:4322/pm-workbench/ > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4322/pm-workbench/ > /dev/null
+          cd "$RUNNER_TEMP/pmw-native-reader"
+          xvfb-run -a dbus-run-session -- ./node_modules/.bin/playwright test screen-reader-smoke.spec.mjs --headed --workers=1 --timeout=90000

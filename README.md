@@ -3,7 +3,7 @@
 项目管理知识库与实践工作台，面向项目经理、工程师、知识工作者和 AI Agent。独立项目，无 PMI 官方认可或背书。
 
 ## Status
-Phase 0 已批准。Phase 1 的 9 项验收已通过，PR #1 待合并审批。[验收记录](evidence/PHASE1.md) · [PR #1](https://github.com/hilt21/pm-workbench/pull/1)
+Phase 1 已合并。Phase 2 至 6 已完成工程验收，由候选 PR #6 汇总。合并和正式发布分别待所有者批准。真人试用列为开发完成后的 UX 验证。[Phase 1](evidence/PHASE1.md) · [Phase 2](evidence/PHASE2.md) · [Phase 3](evidence/PHASE3.md) · [Phase 4](evidence/PHASE4.md) · [Phase 5](evidence/PHASE5.md) · [v0.1.0 发布候选](evidence/PHASE6.md)
 
 Approved: `hilt21/pm-workbench`; Astro + Starlight + Vue + TypeScript; local-first / GitHub Pages; code MIT, original educational content CC BY 4.0 (third-party material excluded); Chinese default with English terminology.
 
@@ -16,20 +16,15 @@ npm ci
 npm run test:offline
 npm test
 npm run test:content
-ASTRO_TELEMETRY_DISABLED=1 PMW_REVIEW_PREVIEW=1 npm run build
+ASTRO_TELEMETRY_DISABLED=1 npm run build
 npm run typecheck
 npx playwright install --only-shell chromium
-npm run test:e2e
-```
-
-审核预览输出到 `dist-review/`。用 `PMW_REVIEW_PREVIEW=1 npm run preview` 在本机打开 `/pm-workbench/`。正式构建使用 `npm run build`，审核通过后输出到 `dist/`。EVM 输入保留在页面内存中，刷新恢复示例。
-
-使用相同浏览器测试复核正式包。
-
-```sh
-ASTRO_TELEMETRY_DISABLED=1 PMW_REVIEW_PREVIEW=0 npm run build
 PMW_REVIEW_PREVIEW=0 npm run test:e2e
 ```
+
+用 `npm run preview` 在本机打开 `/pm-workbench/`。正式构建输出到 `dist/`。未获批知识可使用 `PMW_REVIEW_PREVIEW=1 npm run build` 生成 `dist-review/` 供本地审核。
+
+工具输入默认保留在当前页面。七个新增工具支持手动将输入保存在当前浏览器的 IndexedDB。EVM 页面刷新恢复示例。八个工具都可导出精确结果 JSON。
 
 ## CLI 与 Agent
 
@@ -39,9 +34,18 @@ PMW_REVIEW_PREVIEW=0 npm run test:e2e
 npm run --silent pmw -- list --json
 npm run --silent pmw -- describe evm-calculator --json
 npm run --silent pmw -- run evm-calculator --input fixtures/evm-01.json --json
+npm run --silent pmw -- validate evm-input --input fixtures/evm-01.json --json
 ```
 
-在支持项目 `.agents/skills/` 的客户端中打开仓库根目录。OpenCode 可运行 `opencode debug skill` 检查 `earned-value-analysis` 是否可用。若客户端使用其他发现目录或 checkout 禁用了符号链接，从 [Skill 源目录](skills/earned-value-analysis/SKILL.md) 安装同一目录。Agent 验证使用合成样例，真实项目数据使用本地 CLI。
+使用 `npm run --silent pmw -- describe playbook:project-initiation --json` 查看工作流契约。
+
+各工具的输入和结果 Schema 由 `/pm-workbench/api/v1/tools/<id>.json` 公开。用 `--input -` 从 stdin 读取 JSON。
+
+Agent 可从 `/pm-workbench/for-agents/` 发现三项 Skill。支持 `.agents/skills/` 的客户端从仓库根目录加载 Skill。OpenCode 可用 `opencode debug skill` 检查发现情况，Pi 可运行 `/skill:project-initiation`。若客户端使用其他发现目录或 checkout 禁用了符号链接，安装源仓库的 `skills/<id>/`。用 `npm run --silent pmw -- list skills --json` 获取列表。用 `npm run --silent pmw -- playbook project-initiation --example --json` 运行合成案例。
+
+## 本地工作区
+
+从 Playbooks 选择项目启动、需求与验收或项目健康评审。开始后按步骤保存输入。暂停时会保存当前编辑，重新打开可恢复。完成规则检查后填写审核人和理由，由使用者批准。修改上游步骤会使下游证据待更新。浏览器数据删除、隐私模式及换域名可能影响保存。导出 JSON 备份以便恢复。兼容的 v1 备份导入会创建新工作区。
 
 ## Contracts
 - [PRD](docs/PRD.md)
@@ -54,4 +58,6 @@ npm run --silent pmw -- run evm-calculator --input fixtures/evm-01.json --json
 - [Verification](docs/VERIFICATION.md)
 - [Sources](docs/SOURCES.md)
 - [Phase 1 evidence](evidence/PHASE1.md)
+- [Phase 2 evidence](evidence/PHASE2.md)
+- [Release preparation](docs/RELEASE.md)
 - [Agent contract](AGENTS.md)

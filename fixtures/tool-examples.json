@@ -1,0 +1,54 @@
+{
+  "critical-path": {
+    "unit": "天",
+    "activities": [
+      {"id": "design", "name": "设计", "duration": 2, "predecessors": []},
+      {"id": "fixture", "name": "工装", "duration": 3, "predecessors": ["design"]},
+      {"id": "controls", "name": "控制件", "duration": 3, "predecessors": ["design"]},
+      {"id": "labels", "name": "标识", "duration": 1, "predecessors": []},
+      {"id": "test", "name": "试验", "duration": 0, "predecessors": ["fixture", "controls", "labels"]}
+    ]
+  },
+  "pert-estimation": {"optimistic": 2, "mostLikely": 4, "pessimistic": 8, "unit": "天"},
+  "risk-matrix": {
+    "probabilityLevels": ["极少", "较少", "可能", "较常见", "频繁"],
+    "impactLevels": ["轻微", "较小", "中等", "严重", "关键"],
+    "risks": [
+      {"id": "R1", "name": "试验排程冲突", "probability": 2, "impact": 5},
+      {"id": "R2", "name": "记录补充", "probability": 5, "impact": 2},
+      {"id": "R3", "name": "标签材料补货", "probability": 2, "impact": 2}
+    ]
+  },
+  "stakeholder-matrix": {
+    "stakeholders": [
+      {"id": "S1", "name": "验收负责人", "power": "high", "interest": "high", "rationale": "负责批准验收结果"},
+      {"id": "S2", "name": "现场操作员", "power": "low", "interest": "high", "rationale": "每天使用试验流程"}
+    ]
+  },
+  "raci-builder": {
+    "tasks": [{"id": "test", "name": "完成试验"}, {"id": "review", "name": "审核报告"}],
+    "roles": [{"id": "tester", "name": "测试工程师"}, {"id": "lead", "name": "技术负责人"}],
+    "assignments": [
+      {"taskId": "test", "roleId": "tester", "responsibilities": ["R"]},
+      {"taskId": "test", "roleId": "lead", "responsibilities": ["A"]},
+      {"taskId": "review", "roleId": "lead", "responsibilities": ["A", "R"]}
+    ]
+  },
+  "moscow-prioritization": {
+    "requirements": [
+      {"id": "R1", "name": "恢复错录数据", "priority": "must", "rationale": "试点安全运行的必要条件"},
+      {"id": "R2", "name": "快捷检索", "priority": "should", "rationale": "常用功能，当前可按编号查找"},
+      {"id": "R3", "name": "切换主题", "priority": "could", "rationale": "有余量时改善阅读"},
+      {"id": "R4", "name": "批量报表", "priority": "wont", "rationale": "试点仅处理单批次"}
+    ]
+  },
+  "rtm-builder": {
+    "requirements": [{"id": "R1", "name": "恢复错录数据"}, {"id": "R2", "name": "快捷检索"}],
+    "deliverables": [{"id": "D1", "name": "数据恢复"}],
+    "tests": [{"id": "T1", "name": "恢复一行数据", "status": "passed"}],
+    "links": [
+      {"requirementId": "R1", "targetType": "deliverable", "targetId": "D1"},
+      {"requirementId": "R1", "targetType": "test", "targetId": "T1"}
+    ]
+  }
+}

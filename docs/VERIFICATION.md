@@ -1,6 +1,6 @@
 # Verification contract | Phase 1 and MVP
 
-Current Phase 1 results and reproduction steps are recorded in [PHASE1.md](../evidence/PHASE1.md).
+Current results and reproduction steps are recorded in [PHASE1.md](../evidence/PHASE1.md), [PHASE2.md](../evidence/PHASE2.md), [PHASE3.md](../evidence/PHASE3.md), [PHASE4.md](../evidence/PHASE4.md), [PHASE5.md](../evidence/PHASE5.md) and [the MVP release candidate](../evidence/PHASE6.md).
 
 ## 1. Phase 1 EVM walking skeleton
 
@@ -61,7 +61,7 @@ All checks must pass, or report explicit blocker and get owner acceptance of a r
 
 | Gate | Method | Required evidence |
 |---|---|---|
-| G1 Content | 40 approved items, validated cross-links and mappings; manual review | Registry report, review ledger |
+| G1 Content | 40 approved items, validated cross-links and mappings, recorded editorial approval | Registry report, review ledger |
 | G2 UX search | fixed 20 queries (English/Chinese/acronyms), >=18 top-3 matches; max 3 actions for known destinations | Query list, results, navigation test |
 | G3 Accessibility | 360px and desktop, keyboard, visible focus, contrast, screen-reader smoke; WCAG 2.2 AA target | E2E, axe findings, manual notes |
 | G4 Tools | 8 registered tools; valid/invalid/boundary fixtures, UI/CLI parity | Unit and contract reports |
@@ -71,4 +71,16 @@ All checks must pass, or report explicit blocker and get owner acceptance of a r
 | G8 Data | malformed import, stale revision, incompatible version, transaction rollback, deletion confirmation | Storage/adapter tests |
 | G9 Release | reviewed rights/license, lockfile, base-path deploy test, no secrets, minimal Actions permission, rollback | Release checklist + SHA |
 
-Evidence bundle: release SHA, environment, versions, test ID, fixture ID, expected/actual, pass/fail, logs, screenshots where relevant, unresolved risks and approval. Keep concise and reproducible. Do not retain user data in CI. Automated checks cover structure and calculation; human judgment covers relevance, priorities and approval. For UX targets based on people, report actual sample size and results; do not claim representative market validation.
+Evidence bundle: release SHA, environment, versions, test ID, fixture ID, expected/actual, pass/fail, logs, screenshots where relevant, unresolved risks and approval. Keep concise and reproducible. Do not retain user data in CI. Automated checks cover structure and calculation. The owner or delegated editorial reviewer signs off on repository content. In Playbook runs the user decides priorities and approves business outputs.
+
+## 3. Post-development usability validation
+
+G1 through G9 define engineering acceptance and release readiness. Conduct the [PRD usability study](PRD.md#7-开发完成后的真人试用) after development, using a candidate or released build and synthetic data. The study target is at least three participants per task category.
+
+| Participant | Task |
+|---|---|
+| Project manager | Review a synthetic project's cost and schedule performance and export the health review. |
+| Engineer | Use Requirements and Acceptance to trace a requirement to an acceptance test. |
+| Knowledge worker | Find a method by alias and use its tool to interpret a result from the example. |
+
+Record the build SHA, actual sample size, completion rate and observed failure points per task. Use the findings to prioritize subsequent UX work.

@@ -1,0 +1,17 @@
+---
+import ToolPage from '../../layouts/ToolPage.astro';
+import Workspaces from '../../components/Workspaces.vue';
+import { playbookMetadata, playbookRegistry } from '../../../playbooks/registry.ts';
+
+export function getStaticPaths() {
+  return playbookRegistry.map(playbook => ({
+    params: { playbook: playbook.id },
+    props: { playbook: playbookMetadata(playbook) },
+  }));
+}
+const { playbook } = Astro.props;
+---
+<ToolPage title={playbook.title}>
+  <p>{playbook.goal}</p>
+  <Workspaces client:load initialPlaybook={playbook.id} />
+</ToolPage>
