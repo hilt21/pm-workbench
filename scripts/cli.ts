@@ -36,10 +36,23 @@ function execute(args: string[]) {
   if (tool && args.length === 3 && command === 'describe' && flag === '--json') {
     return output(tool.id === evmTool.id ? evmTool : toolMetadata(tool));
   }
+  const failure = (code: string, message: string) => {
+    const validation = { code, message };
+    const scope = command === 'playbook' ? playbook : playbookSchema;
+    if (scope) return { ok: false, playbookId: scope.id, playbookVersion: scope.version, validation };
+    if (isBackup) return { ok: false, schemaId: target, validation };
+    if (tool && tool.id !== evmTool.id) {
+      return {
+        ok: false, toolId: tool.id, toolVersion: tool.version, schemaVersion: tool.schemaVersion,
+        validation: { ...validation, path: [] },
+      };
+    }
+    return error(code, message);
+  };
   const supported = (command === 'run' && tool) || (command === 'playbook' && playbook)
     || (command === 'validate' && (tool || playbookSchema || isBackup));
   if (!supported || args.length !== 5 || flag !== '--input' || format !== '--json') {
-    return output(error('USAGE', 'See README for CLI syntax'), 2);
+    return output(failure('USAGE', 'See README for CLI syntax'), 2);
   }
 
   let raw: unknown;
@@ -47,11 +60,13 @@ function execute(args: string[]) {
     const json = readFileSync(inputPath === '-' ? 0 : inputPath, 'utf8');
     raw = isBackup ? parseBackup(json) : JSON.parse(json);
   } catch {
-    return output(error('INVALID_INPUT', 'Cannot read or parse input JSON'), 2);
+    return output(failure('INVALID_INPUT', 'Cannot read or parse input JSON'), 2);
   }
   if (command === 'playbook' && playbook) {
     const result = executePlaybook(playbook.id, raw);
-    return output(result, result.ok ? 0 : 2);
+    return result.ok
+      ? output(result)
+      : output({ ...result, playbookId: playbook.id, playbookVersion: playbook.version }, 2);
   }
   if (command === 'validate') {
     if (isBackup) return output({ ok: true, validation: { code: 'PASS' } });
@@ -61,7 +76,7 @@ function execute(args: string[]) {
     const result = schema.safeParse(raw);
     return result.success
       ? output({ ok: true, validation: { code: 'PASS' } })
-      : output(error('INVALID_INPUT', 'Input schema mismatch'), 2);
+      : output(failure('INVALID_INPUT', 'Input schema mismatch'), 2);
   }
   const result = tool!.run(raw);
   return output(result, result.ok ? 0 : 2);

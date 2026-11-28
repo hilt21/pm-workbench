@@ -34,5 +34,11 @@ for (const id of ids) {
 
 it('a missing path returns an explicit structured failure and exit status 2', () => {
   const result = cli('playbook', ids[0], '--input', 'fixtures/no-such-workspace.json', '--json');
-  expect(result).toMatchObject({ status: 2, value: { ok: false, validation: { code: 'INVALID_INPUT' } } });
+  expect(result).toMatchObject({ status: 2, value: { ok: false, playbookId: ids[0], validation: { code: 'INVALID_INPUT' } } });
+});
+
+it('a tool parse failure preserves the requested tool identity', () => {
+  const result = cli('run', 'pert-estimation', '--input', 'fixtures/no-such-input.json', '--json');
+  expect(result).toMatchObject({ status: 2, value: { ok: false, toolId: 'pert-estimation',
+    validation: { code: 'INVALID_INPUT', path: [] } } });
 });

@@ -33,10 +33,12 @@ pmw_orca_pid=$!
 sleep 3
 kill -0 "$pmw_orca_pid"
 node scripts/screen-reader-smoke.mjs
+pmw_search=grep
+if command -v rg > /dev/null; then pmw_search=rg; fi
 for expected in '乐观值' '最可能值' '工作区名称'; do
-  if ! rg -m 1 "SPEECH OUTPUT.*$expected" "$pmw_smoke_dir/orca.log"; then
+  if ! "$pmw_search" -m 1 "SPEECH OUTPUT.*$expected" "$pmw_smoke_dir/orca.log"; then
     tail -n 20 "$pmw_smoke_dir/orca-process.log"
-    rg 'SPEECH OUTPUT' "$pmw_smoke_dir/orca.log" | tail -n 20 || true
+    "$pmw_search" 'SPEECH OUTPUT' "$pmw_smoke_dir/orca.log" | tail -n 20 || true
     exit 1
   fi
 done

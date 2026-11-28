@@ -16,7 +16,8 @@
 
 ## 运行与回退证据
 
-- Node 22.23.5，Playwright 1.56.1。11 项原生用例、60 项 Vitest、6 项编译、25 项 Playwright 和 TypeScript 通过。
+- Node 22.23.5，Playwright 1.56.1。11 项原生用例、61 项 Vitest、6 项编译、25 项 Playwright 和 TypeScript 通过。
+- CLI 在输入读取或解析失败时返回所请求的工具或 Playbook ID。验收覆盖错误身份及退出码。
 - 正式包生成 57 个 HTML 页面、217 个文件、3,559,551 字节。本地部署预览检查深链接、Pagefind JS、静态 API、Skill 文件和 404。
 - 用原锁文件重新构建 `becd40b6f14ade889bbeca10912fc8b4094865ef`。静态服务器在同一 `/pm-workbench/` 地址依次服务候选包、Phase 1、候选包。首页与 EVM 路由、API 三轮返回 200。工具数依次为 8、1、8。
 - 原创代码 MIT，原创知识 CC BY 4.0，来源材料按引用用途登记。axe-core 采用 MPL-2.0，锁定为仅测试依赖。正式包保留已安装生产依赖随包提供的许可证和 NOTICE。发布前再次核对 CAPM 官方页及 PMI 权利声明。
