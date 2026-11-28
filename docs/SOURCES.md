@@ -46,4 +46,4 @@ Exact repository activity, license and source-level integration have not been in
 No source access to paid PMI text was assumed. No code generation, repository creation, commit, release or publication took place in this phase.
 
 ## Owner decision addendum (2026-11-28)
-O1/O2/O3 approved: hilt21/pm-workbench, MIT code, CC BY 4.0 original knowledge, Simplified Chinese first with bilingual terminology. All other open items remain open. EVM draft sources: DOE EVM overview (https://www.energy.gov/projectmanagement/earned-value-management); NASA PP&C Glossary, EVM/CPI/SPI entries (https://www.nasa.gov/ocfo/ppc-corner/ppc-glossary/); NASA EVM Tutorial (https://www.nasa.gov/ocfo/ppc-corner/evm/tutorial/). Human content approval remains pending.
+O1/O2/O3 approved: hilt21/pm-workbench, MIT code, CC BY 4.0 original knowledge, Simplified Chinese first with bilingual terminology. Phase 1 verified O4, O8 and O9 and recorded owner approval for EVM 0.1.0. Phase 2 tracks exact sources and editioned mappings in the canonical YAML. [Phase 1 evidence](../evidence/PHASE1.md) · [Source registry](../knowledge/sources.yaml) · [Proposed mappings](../knowledge/mappings.yaml)

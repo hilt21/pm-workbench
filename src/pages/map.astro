@@ -1,0 +1,107 @@
+---
+import { readFileSync } from 'node:fs';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import type { KnowledgeEntry, KnowledgeMapping } from '../../schemas/knowledge.ts';
+
+type MapEntry = Pick<KnowledgeEntry, 'id' | 'title' | 'category' | 'lifecycle' | 'approaches' | 'reviewStatus'> & {
+  href: string;
+};
+type MapMapping = KnowledgeMapping & { standardTitle: string; standardUrl: string };
+const catalog = JSON.parse(readFileSync('public/api/v1/index.json', 'utf8')) as {
+  preview: boolean;
+  methods: MapEntry[];
+  mappings: MapMapping[];
+};
+const { methods, mappings, preview } = catalog;
+const methodById = new Map(methods.map(entry => [entry.id, entry]));
+const pending = methods.filter(entry => entry.reviewStatus !== 'approved').length;
+
+const categories = {
+  fundamentals: '项目基础', predictive: '预测式方法', agile: '敏捷实践', 'business-analysis': '业务分析',
+} as const;
+const lifecycle = {
+  initiation: '启动', planning: '计划', delivery: '交付', monitoring: '监控', closure: '收尾',
+} as const;
+const approaches = { predictive: '预测式', adaptive: '适应式', hybrid: '混合式' } as const;
+
+const dimensions = [
+  {
+    id: 'domains', label: '知识领域',
+    groups: Object.entries(categories).map(([key, label]) => ({
+      label, entries: methods.filter(entry => entry.category === key),
+    })),
+  },
+  {
+    id: 'lifecycle', label: '生命周期',
+    groups: Object.entries(lifecycle).map(([key, label]) => ({
+      label, entries: methods.filter(entry => entry.lifecycle.some(stage => stage === key)),
+    })),
+  },
+  {
+    id: 'approaches', label: '交付方式',
+    groups: Object.entries(approaches).map(([key, label]) => ({
+      label, entries: methods.filter(entry => entry.approaches.some(approach => approach === key)),
+    })),
+  },
+];
+
+const standards = new Map<string, { title: string; edition: string; url: string; mappings: MapMapping[] }>();
+for (const mapping of mappings) {
+  let standard = standards.get(mapping.standardId);
+  if (!standard) {
+    standard = { title: mapping.standardTitle, edition: mapping.edition, url: mapping.standardUrl, mappings: [] };
+    standards.set(mapping.standardId, standard);
+  }
+  standard.mappings.push(mapping);
+}
+---
+<StarlightPage frontmatter={{ title: '知识地图', pagefind: false, tableOfContents: false }}>
+  {preview && <p>开发审核预览。当前 {methods.length} 个条目中有 {pending} 个待审核。</p>}
+  <nav class="map-nav" aria-label="地图维度">
+    {dimensions.map(dimension => <a href={'#' + dimension.id}>{dimension.label}</a>)}
+    <a href="#certification">认证映射</a>
+  </nav>
+  {dimensions.map(dimension => (
+    <section aria-labelledby={dimension.id}>
+      <h2 id={dimension.id}>{dimension.label}</h2>
+      {dimension.groups.filter(group => group.entries.length).map(group => (
+        <details>
+          <summary>{group.label} ({group.entries.length})</summary>
+          <ul>
+            {group.entries.map(entry => <li><a href={entry.href}>{entry.title}</a></li>)}
+          </ul>
+        </details>
+      ))}
+    </section>
+  ))}
+  <section aria-labelledby="certification">
+    <h2 id="certification">认证映射</h2>
+    <p>条目与公开大纲或标准的关联由 PM Workbench 策展。</p>
+    {!standards.size && <p>当前没有已批准的映射。</p>}
+    {[...standards.values()].map(standard => (
+      <details>
+        <summary>{standard.title} · {standard.edition}</summary>
+        <p><a href={standard.url}>查看发布方原文</a></p>
+        <ul>
+          {standard.mappings.map(mapping => {
+            const entry = methodById.get(mapping.knowledgeId)!;
+            return (
+              <li>
+                <a href={entry.href}>{entry.title}</a>
+                <p>{mapping.sectionLocator} · {mapping.rationale}</p>
+                {preview && mapping.reviewStatus !== 'approved' && <p>待审核</p>}
+              </li>
+            );
+          })}
+        </ul>
+      </details>
+    ))}
+  </section>
+</StarlightPage>
+
+<style>
+  .map-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+  section { margin-block-start: 2rem; }
+  details { margin-block-start: 0.5rem; }
+  summary { cursor: pointer; }
+</style>

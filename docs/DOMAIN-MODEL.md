@@ -32,23 +32,24 @@ erDiagram
 
 稳定 ID 为小写 kebab-case，在同类中唯一；跨实体引用使用 `kind:id`，发布前检查目标存在。知识正文每种语言独立，但使用同一个 ID；译文绑定原文 revision，滞后须提示。`version` 为语义版本；`schemaVersion` 为数据契约版本；`edition` 为外部标准版本。删除已发布 ID 时保留迁移或重定向记录。
 
-Method 元数据最小示例（尚未审核内容，不可发布）：
+Phase 2 方法元数据示例使用 `knowledge/` 下的 Markdown 和 YAML。`related` 表示可浏览的关联，`dependsOn` 表示需要进行环检测的有向依赖。
 
 ```yaml
 id: earned-value-management
 kind: method
-version: 1.0.0
+version: 0.1.0
 category: predictive
-title: Earned Value Management
+title: 挣值管理 (Earned Value Management)
 aliases: [EVM, 挣值管理]
+lifecycle: [monitoring]
 approaches: [predictive, hybrid]
-relations:
-  - {kind: tool, id: evm-calculator, relation: applies}
-  - {kind: playbook, id: project-health-review, relation: used-in}
+tool: evm-calculator
 sources:
-  - {sourceId: pmi-pmbok-8, locator: pending-verification}
-review: {status: draft}
+  - {sourceId: doe-evms-guide, locator: "Page 46, CPI cumulative method"}
+reviewStatus: in_review
 ```
+
+来源元数据维护在 `knowledge/sources.yaml`。编译器保留 Phase 1 API 的 `sources` URL 数组，并在 `/api/v1/methods/{id}.json` 追加 `citations`、稳定 `href`、分类和审核状态。索引增加 `mappings`，版本为 `1.1.0`。生成的知识输入 Schema 位于 `/api/v1/schemas/knowledge-entry.json`。
 
 映射记录：`standardId, edition, sectionLocator, knowledgeId, relevance, rationale, reviewStatus`。`relevance` 为 direct / related / uncertain；只有审核通过的 direct 和 related 进入正式映射，不宣称官方对应。生命周期视图是站点自定义视图，与 PMI process groups 或项目阶段区分。
 

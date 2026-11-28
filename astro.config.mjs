@@ -11,7 +11,10 @@ export default defineConfig({
       title: 'PM Workbench',
       defaultLocale: 'root',
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },
-      sidebar: [{ label: 'Reference / 方法', items: [{ autogenerate: { directory: 'reference' } }] }],
+      sidebar: [
+        { label: '知识地图', link: '/map/' },
+        { label: 'Reference / 方法', collapsed: true, items: [{ autogenerate: { directory: 'reference' } }] },
+      ],
     }),
     vue(),
   ],

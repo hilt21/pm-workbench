@@ -1,4 +1,4 @@
-name: Phase 1 verification
+name: PM Workbench verification
 on:
   pull_request:
     branches: [main]
@@ -24,7 +24,7 @@ jobs:
         run: npm run test:offline
       - name: Vitest and schema parity
         run: npm test
-      - name: Verify publication guard and emitted schema
+      - name: Verify knowledge compiler and emitted schemas
         run: npm run test:content
       - name: Build development review preview
         run: PMW_REVIEW_PREVIEW=1 npm run build
@@ -32,5 +32,5 @@ jobs:
         run: npm run typecheck
       - name: Install test browser
         run: npx playwright install --with-deps --only-shell chromium
-      - name: Browser / CLI contract
+      - name: Browser, search and CLI contracts
         run: npm run test:e2e

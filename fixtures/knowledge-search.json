@@ -1,0 +1,22 @@
+[
+  ["EVM", "earned-value-management"],
+  ["挣值管理", "earned-value-management"],
+  ["critical path", "critical-path-method"],
+  ["关键路径", "critical-path-method"],
+  ["PERT", "pert"],
+  ["WBS", "work-breakdown-structure"],
+  ["RACI", "raci"],
+  ["风险识别", "risk-identification"],
+  ["stakeholder analysis", "stakeholder-analysis"],
+  ["项目章程", "project-charter"],
+  ["business case", "business-case"],
+  ["Scrum", "scrum"],
+  ["看板", "kanban"],
+  ["Definition of Done", "definition-of-done"],
+  ["user story", "user-story"],
+  ["MoSCoW", "moscow"],
+  ["RTM", "requirements-traceability"],
+  ["验收标准", "acceptance-criteria"],
+  ["root cause analysis", "root-cause-analysis"],
+  ["需求 elicitation", "requirements-elicitation"]
+]
