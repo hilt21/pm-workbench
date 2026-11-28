@@ -1,0 +1,4 @@
+/* The keyboard chord remains available through aria-keyshortcuts and key handling. */
+site-search button[data-open-modal] > kbd {
+  display: none !important;
+}

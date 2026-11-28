@@ -29,9 +29,21 @@ jobs:
         run: npm run test:content
       - name: Build the approved catalog
         run: npm run build
+      - name: Verify production bundle
+        if: startsWith(github.head_ref, 'phase6/')
+        run: node scripts/verify-release.mjs
       - name: Type check TypeScript adapters and engine
         run: npm run typecheck
       - name: Install test browser
         run: npx playwright install --with-deps --only-shell chromium
       - name: Browser, search and CLI contracts
         run: npm run test:e2e
+      - name: Install native accessibility test runtime
+        if: startsWith(github.head_ref, 'phase6/')
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y --no-install-recommends orca speech-dispatcher-espeak-ng dbus-x11 xvfb xauth
+          npx playwright install --no-shell chromium
+      - name: Orca screen reader smoke
+        if: startsWith(github.head_ref, 'phase6/')
+        run: dbus-run-session -- xvfb-run -a bash scripts/screen-reader-smoke.sh

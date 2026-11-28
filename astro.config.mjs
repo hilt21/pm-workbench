@@ -9,6 +9,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'PM Workbench',
+      customCss: ['./src/styles/search.css'],
       defaultLocale: 'root',
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },
       sidebar: [
