@@ -1,6 +1,6 @@
 # Verification contract | Phase 1 and MVP
 
-Status: design only. No code or test execution yet.
+Current Phase 1 results and reproduction steps are recorded in [PHASE1.md](../evidence/PHASE1.md).
 
 ## 1. Phase 1 EVM walking skeleton
 

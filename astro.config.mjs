@@ -1,4 +1,18 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import vue from '@astrojs/vue';
-export default defineConfig({site:'https://hilt21.github.io',base:'/pm-workbench',integrations:[starlight({title:'PM Workbench',defaultLocale:'root',locales:{root:{label:'简体中文',lang:'zh-CN'}},sidebar:[{label:'Reference / 方法',autogenerate:{directory:'reference'}}]}),vue()]});
+
+export default defineConfig({
+  site: 'https://hilt21.github.io',
+  base: '/pm-workbench',
+  outDir: process.env.PMW_REVIEW_PREVIEW === '1' ? './dist-review' : './dist',
+  integrations: [
+    starlight({
+      title: 'PM Workbench',
+      defaultLocale: 'root',
+      locales: { root: { label: '简体中文', lang: 'zh-CN' } },
+      sidebar: [{ label: 'Reference / 方法', items: [{ autogenerate: { directory: 'reference' } }] }],
+    }),
+    vue(),
+  ],
+});

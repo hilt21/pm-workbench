@@ -6,10 +6,12 @@ reviewStatus: in_review
 tool: evm-calculator
 sources:
   - https://www.energy.gov/projectmanagement/earned-value-management
+  - https://www.energy.gov/documents/doe-evms-gold-card-20190710pdf
+  - https://www.energy.gov/documents/integrated-project-management-using-earned-value-management-system
   - https://www.nasa.gov/ocfo/ppc-corner/ppc-glossary/
   - https://www.nasa.gov/ocfo/ppc-corner/evm/tutorial/
 ---
-EVM 使用同一项目范围、基准和报告日期下的计划价值（PV）、挣值（EV）、实际成本（AC）和完工预算（BAC）分析绩效。
+EVM 用计划价值（PV）、挣值（EV）、实际成本（AC）和完工预算（BAC）分析项目绩效。使用截至报告日期的累计 PV、EV 和 AC，并核对它们和 BAC 所对应的项目范围与基准。
 
 ## 实操
 1. 核对数据使用相同的单位和获批基准。
@@ -23,5 +25,5 @@ EVM 使用同一项目范围、基准和报告日期下的计划价值（PV）�
 ## 案例
 PV=100、EV=80、AC=90、BAC=200：CV=-10、SV=-20、CPI=8/9、SPI=0.8，条件性 EAC=225。
 
-## 来源与审核
-上述解释为原创，参考美国能源部 EVM 概览和 NASA PP&C Glossary（EVM、CPI、SPI 条目）及 EVM Tutorial。尚待人工审核；仅用于开发预览，禁止正式发布。
+## 来源定位
+美国能源部 EVM 概览说明方法的适用范围。DOE EVMS Gold Card 的 Variances 和 Performance Indices 两节列出 CV、SV、CPI 和 SPI。DOE G 413.3-10B 第 46 页的 CPI 累计法给出条件性完工估算。NASA PP&C Glossary 的 EVM、CPI、SPI 条目和 EVM Tutorial 补充术语与应用背景。

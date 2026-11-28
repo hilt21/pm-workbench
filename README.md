@@ -3,25 +3,38 @@
 项目管理知识库与实践工作台，面向项目经理、工程师、知识工作者和 AI Agent。独立项目，无 PMI 官方认可或背书。
 
 ## Status
-Phase 0 approved; Phase 1 EVM source draft, partial verification only. **Do not deploy.**
+Phase 0 已批准。Phase 1 验收进度、待审核项和复现证据见 [PHASE1.md](evidence/PHASE1.md)。
 
 Approved: `hilt21/pm-workbench`; Astro + Starlight + Vue + TypeScript; local-first / GitHub Pages; code MIT, original educational content CC BY 4.0 (third-party material excluded); Chinese default with English terminology.
 
-## Run (after dependency access is restored)
-Node 22.16.0 recommended. Direct versions are proposed, not validated; first run `npm install --package-lock-only`, review resulting versions and licenses, then `npm ci`. Commit the lockfile before CI. If package resolution fails, record and resolve compatibility without changing the approved architecture.
+## 本地运行
+
+使用 [`.node-version`](.node-version) 中的 Node 版本。从仓库根目录运行以下命令。
 
 ```sh
+npm ci
 npm run test:offline
 npm test
-PMW_REVIEW_PREVIEW=1 npm run build
-npx playwright install chromium
+npm run test:content
+ASTRO_TELEMETRY_DISABLED=1 PMW_REVIEW_PREVIEW=1 npm run build
+npm run typecheck
+npx playwright install --only-shell chromium
 npm run test:e2e
-PMW_REVIEW_PREVIEW=1 npm run dev
+```
+
+审核预览输出到 `dist-review/`。用 `PMW_REVIEW_PREVIEW=1 npm run preview` 在本机打开 `/pm-workbench/`。正式构建使用 `npm run build`，审核通过后输出到 `dist/`。EVM 输入保留在页面内存中，刷新恢复示例。
+
+## CLI 与 Agent
+
+在同一个 checkout 内安装锁定依赖后运行这些命令。
+
+```sh
 npm run --silent pmw -- list --json
+npm run --silent pmw -- describe evm-calculator --json
 npm run --silent pmw -- run evm-calculator --input fixtures/evm-01.json --json
 ```
 
-Production build intentionally fails until human content approval. Preview outputs must not be deployed. CLI runs locally. EVM inputs are held in page memory; refresh resets them. No IndexedDB storage until later phases.
+在支持项目 `.agents/skills/` 的客户端中打开仓库根目录。OpenCode 可运行 `opencode debug skill` 检查 `earned-value-analysis` 是否可用。若客户端使用其他发现目录或 checkout 禁用了符号链接，从 [Skill 源目录](skills/earned-value-analysis/SKILL.md) 安装同一目录。Agent 验证使用合成样例，真实项目数据使用本地 CLI。
 
 ## Contracts
 - [PRD](docs/PRD.md)
