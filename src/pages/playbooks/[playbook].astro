@@ -11,7 +11,7 @@ export function getStaticPaths() {
 }
 const { playbook } = Astro.props;
 ---
-<ToolPage title={playbook.title}>
-  <p>{playbook.goal}</p>
+<ToolPage title={playbook.title} description={playbook.goal}>
+  <p class="page-lede">{playbook.goal}</p>
   <Workspaces client:load initialPlaybook={playbook.id} />
 </ToolPage>

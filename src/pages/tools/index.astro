@@ -3,15 +3,19 @@ import ToolPage from '../../layouts/ToolPage.astro';
 import { toolRegistry } from '../../../tools/registry.ts';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<ToolPage title="工具">
-  <ul role="list" class="catalog">
-    {toolRegistry.map(tool => <li><a href={base + '/tools/' + tool.slug + '/'}>{tool.title}</a><p>{tool.description}</p></li>)}
+<ToolPage title="工具" description="使用合成示例或项目数据试算，查看结果与适用条件。">
+  <p class="page-lede">使用合成示例或项目数据试算，查看结果与适用条件。工具在当前浏览器中计算。</p>
+  <ul role="list" class="pm-catalog tool-catalog">
+    {toolRegistry.map(tool => (
+      <li class="pm-card-link">
+        <a class="pm-card-title" href={base + '/tools/' + tool.slug + '/'}>{tool.title}<span class="pm-arrow" aria-hidden="true">→</span></a>
+        <p class="pm-card-detail">{tool.description}</p>
+      </li>
+    ))}
   </ul>
 </ToolPage>
 
 <style>
-.catalog { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 19rem), 1fr)); list-style: none; padding: 0; gap: 1rem; }
-li { padding: 1rem; border-radius: .45rem; border: 1px solid var(--border); }
-li a { font-weight: 600; }
-p { margin: .4rem 0 0; }
+.tool-catalog { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); list-style: none; padding: 0; }
+.tool-catalog li { margin: 0; }
 </style>

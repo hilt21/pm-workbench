@@ -1,0 +1,102 @@
+---
+import DefaultHero from '@astrojs/starlight/components/Hero.astro';
+import sample from '../../fixtures/evm-01.json';
+import { runEvm } from '../../schemas/evm.ts';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isHome = Astro.url.pathname === base + '/' || Astro.url.pathname === base;
+const result = runEvm(sample);
+const amounts = [
+  { label: '计划价值', code: 'PV', value: sample.pv },
+  { label: '挣值', code: 'EV', value: sample.ev },
+  { label: '实际成本', code: 'AC', value: sample.ac },
+];
+const format = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
+---
+{isHome ? (
+  <section class="home-hero" aria-labelledby="_top">
+    <div class="hero-copy">
+      <h1 id="_top">项目管理，<br />从方法到交付</h1>
+      <p>查项目管理方法，计算成本与进度，按步骤完成可审核的项目交付物。</p>
+      <div class="hero-actions">
+        <a class="pm-button" href={base + '/playbooks/project-initiation/'}>起草项目章程 <span aria-hidden="true">→</span></a>
+        <a class="pm-button secondary" href={base + '/tools/evm/'}>打开 EVM 工具</a>
+      </div>
+    </div>
+    {result.ok && result.metrics.eac !== null && (
+      <section class="hero-performance" aria-labelledby="performance-heading">
+        <div class="performance-heading">
+          <h2 id="performance-heading">项目绩效</h2>
+          <span>挣值管理示例</span>
+        </div>
+        <div class="performance-result">
+          <div>
+            <p>预测完工成本</p>
+            <strong>{format.format(result.metrics.eac)} <small>{sample.unit}</small></strong>
+          </div>
+          <div>
+            <p>完工预算</p>
+            <span>{format.format(sample.bac)} {sample.unit}</span>
+          </div>
+        </div>
+        <dl class="performance-amounts">
+          {amounts.map(amount => (
+            <div>
+              <dt><span>{amount.code}</span> {amount.label}</dt>
+              <dd>{amount.value} {sample.unit}</dd>
+              <span class="measure-track" aria-hidden="true">
+                <span style={`--fill: ${amount.value / sample.bac * 100}%`}></span>
+              </span>
+            </div>
+          ))}
+        </dl>
+        <a href={base + '/reference/earned-value-management/'}>查询挣值管理 <span aria-hidden="true">→</span></a>
+      </section>
+    )}
+  </section>
+) : <DefaultHero />}
+
+<style>
+  .home-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: clamp(1.65rem, 4vw, 4rem); }
+  .hero-copy h1 { font-size: clamp(2.4rem, 5.25vw, 5rem); line-height: 1.13; }
+  .hero-copy > p { max-width: 29rem; margin-block: 1.25rem 1.65rem; color: var(--pm-muted); font-size: clamp(1rem, 1.65vw, 1.23rem); line-height: 1.7; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+  .hero-actions .pm-button { min-height: 3rem; padding-inline: 1rem; }
+  .hero-performance {
+    padding: clamp(1rem, 3vw, 2.25rem);
+    border: 1px solid #38594b;
+    border-radius: .9rem;
+    background: var(--pm-deep);
+    color: #eff8f1;
+  }
+  .performance-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; padding-bottom: 1rem; border-bottom: 1px solid #627c70; }
+  .performance-heading h2 { font-size: clamp(1.1rem, 2vw, 1.4rem); color: inherit; }
+  .performance-heading > span, .performance-result p { color: #c4d9cc; font-size: .9rem; }
+  .performance-result { display: grid; grid-template-columns: 1.5fr 1fr; align-items: end; gap: 1rem; margin-block: 1.25rem; }
+  .performance-result strong { display: block; font-size: clamp(2.05rem, 4.1vw, 3.8rem); line-height: 1.15; font-weight: 650; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+  .performance-result small { font-size: .39em; font-weight: 600; letter-spacing: 0; }
+  .performance-result div:nth-child(2) span { font-size: 1.2rem; font-weight: 600; }
+  .performance-amounts { display: grid; gap: .65rem; }
+  .performance-amounts > div { display: grid; grid-template-columns: 1fr auto; gap: .25rem .75rem; align-items: baseline; }
+  .performance-amounts dt, .performance-amounts dd { margin: 0; font-size: .91rem; font-variant-numeric: tabular-nums; }
+  .performance-amounts dt span { color: #bfd5c9; font: 600 .82rem var(--sl-font-system-mono); margin-inline-end: .3rem; }
+  .measure-track { grid-column: 1 / -1; display: block; height: .35rem; border-radius: 1rem; background: #4c685b; }
+  .measure-track > span { display: block; height: 100%; width: var(--fill); border-radius: inherit; background: #93d5af; }
+  .hero-performance > a { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; margin-top: .55rem; color: #deefe4; text-underline-offset: .24em; font-size: .94rem; }
+  .hero-performance > a:focus-visible { outline-color: #eff8f1; }
+  @media (min-width: 50rem) {
+    .home-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr); min-height: calc(100svh - var(--sl-nav-height) - 6rem); }
+  }
+  @media (max-width: 49.99rem) {
+    .home-hero { min-height: calc(100svh - var(--sl-nav-height) - 4rem); align-content: start; }
+  }
+  @media (max-width: 30rem) {
+    .hero-copy h1 { font-size: clamp(2.18rem, 9vw, 2.75rem); }
+    .hero-actions .pm-button { flex: 1 1 8.5rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-copy, .hero-performance { animation: enter 420ms cubic-bezier(.2, .7, .2, 1) both; }
+    .hero-performance { animation-delay: 65ms; }
+    @keyframes enter { from { transform: translateY(7px); } to { transform: translateY(0); } }
+  }
+</style>

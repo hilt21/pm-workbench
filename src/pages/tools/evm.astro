@@ -1,5 +1,9 @@
 ---
 import EvmCalculator from '../../components/EvmCalculator.vue';
+import ToolPage from '../../layouts/ToolPage.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>EVM Calculator | PM Workbench</title></head><body><main><a href={`${import.meta.env.BASE_URL.replace(/\/$/,'')}/reference/earned-value-management/`}>返回方法 Reference</a><h1>EVM Calculator · 挣值管理</h1><EvmCalculator client:load /></main></body></html>
-<style>body{font:1rem/1.6 system-ui,sans-serif;color:#172033;background:#fff;margin:0;padding:1rem}main{max-width:48rem;margin:auto}h1{font-size:1.6rem}</style>
+<ToolPage title="挣值管理 · EVM Calculator" description="用挣值、实际成本和获批基准分析成本与进度。">
+  <p class="page-lede">输入同一范围、报告日期及获批基准的数据。<a href={base + '/reference/earned-value-management/'}>查看挣值管理方法</a></p>
+  <EvmCalculator client:load />
+</ToolPage>

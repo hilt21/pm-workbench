@@ -2,6 +2,7 @@ import { fieldLabels, valueLabels } from './tool-fields.ts';
 
 type Row = Record<string, unknown>;
 type Table = { title: string; headers: string[]; rows: string[][] };
+export type ResultView = { facts: [string, string][]; tables: Table[] };
 const number = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
 
 function show(value: unknown, localize = false): string {
@@ -20,7 +21,22 @@ function table(title: string, columns: string[][], rows: Row[]): Table {
   };
 }
 
-export function viewToolResult(id: string, values: object, input: unknown) {
+export function viewFormResult(fields: Row): ResultView {
+  const facts: ResultView['facts'] = [];
+  const tables: Table[] = [];
+  for (const [key, value] of Object.entries(fields)) {
+    const label = fieldLabels[key] ?? key;
+    if (Array.isArray(value) && value.length && value.every(item => item && typeof item === 'object' && !Array.isArray(item))) {
+      const columns = Object.keys(value[0]).map(column => [column]);
+      tables.push(table(label, columns, value as Row[]));
+    } else {
+      facts.push([label, show(value)]);
+    }
+  }
+  return { facts, tables };
+}
+
+export function viewToolResult(id: string, values: object, input: unknown): ResultView {
   const metrics = values as Row;
   const args = input as Row;
   const facts: [string, string][] = [];

@@ -14,10 +14,16 @@ const criticalPages = [
   'tools/critical-path/', 'tools/risk-matrix/', 'playbooks/project-initiation/', 'for-agents/',
 ];
 
-for (const width of [360, 1280]) {
-  test(`WCAG automated checks and reflow at ${width}px on critical routes`, async ({ page }) => {
+const viewports = [
+  { width: 360, colorScheme: 'light' },
+  { width: 1280, colorScheme: 'light' },
+  { width: 1280, colorScheme: 'dark' },
+] as const;
+for (const { width, colorScheme } of viewports) {
+  test(`WCAG automated checks and reflow at ${width}px (${colorScheme}) on critical routes`, async ({ page }) => {
     test.setTimeout(90_000);
     await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme });
     const findings = [];
     for (const path of criticalPages) {
       await page.goto(base + path);
@@ -40,7 +46,7 @@ for (const width of [360, 1280]) {
 test('keyboard focus and accessible names are exposed on the tool and workflow paths', async ({ page }) => {
   await page.goto(base + 'tools/pert-estimation/');
   await page.keyboard.press('Tab');
-  const skip = page.getByRole('link', { name: '跳到正文', exact: true });
+  const skip = page.getByRole('link', { name: '跳转到内容', exact: true });
   await expect(skip).toBeFocused();
   expect(await skip.evaluate(el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none')).toBe(true);
   await page.keyboard.press('Enter');

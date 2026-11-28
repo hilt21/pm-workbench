@@ -42,13 +42,22 @@ for (const playbook of playbookRegistry) {
     await page.getByRole('button', { name: '验证交付物', exact: true }).click();
     await expect(page.getByRole('heading', { name: '检查项' })).toBeVisible();
     for (const [index, step] of playbook.steps.entries()) {
-      await page.getByRole('button', { name: step.title, exact: true }).click();
+      await page.getByRole('button', { name: step.title }).click();
       await page.getByRole('button', { name: '填入示例', exact: true }).click();
-      await page.getByRole('button', { name: '保存步骤', exact: true }).click();
+      await page.getByRole('button', { name: /^保存(?:并继续|步骤)$/ }).click();
       await expect(page.getByText('已通过步骤检查', { exact: true })).toHaveCount(index + 1);
+      const next = playbook.steps[index + 1];
+      if (next) await expect(page.getByRole('heading', { name: next.title, exact: true })).toBeFocused();
     }
     await page.getByRole('button', { name: '验证交付物', exact: true }).click();
     await expect(runner(page)).toHaveText('待人工审核');
+    const review = page.getByRole('region', { name: '交付物', exact: true });
+    await expect(review.getByRole('heading', { name: '交付物', exact: true })).toBeFocused();
+    for (const template of playbook.templates) {
+      await expect(review.getByRole('heading', { name: template.title, exact: true })).toBeVisible();
+    }
+    await expect(review.getByRole('table').first()).toBeVisible();
+    await expect(review.locator('pre:visible')).toHaveCount(0);
     await expect(page.getByRole('button', { name: '批准交付物', exact: true })).toBeDisabled();
     const downloaded = page.waitForEvent('download');
     await page.getByRole('button', { name: '导出交付物', exact: true }).click();
@@ -78,7 +87,7 @@ for (const playbook of playbookRegistry) {
     if (playbook.id === 'project-initiation') {
       await page.getByRole('button', { name: '重新编辑' }).click();
       await page.getByLabel('业务需要', { exact: true }).fill('试点目标已改变');
-      await page.getByRole('button', { name: '保存步骤', exact: true }).click();
+      await page.getByRole('button', { name: '保存并继续', exact: true }).click();
       await expect(page.getByText('待更新', { exact: true })).toHaveCount(3);
       await expect(page.getByRole('button', { name: '导出交付物' })).toHaveCount(0);
       await expect(page.getByText('批准人', { exact: false })).toHaveCount(0);
@@ -159,7 +168,7 @@ test('a failed validation transaction leaves the run editable and permits retry'
   await page.getByRole('button', { name: '验证交付物', exact: true }).click();
   await expect(page.getByRole('status')).not.toHaveText('');
   await expect(runner(page)).toHaveText('进行中');
-  await expect(page.getByText('进行中 · 项目启动 · 修订 1', { exact: true })).toBeVisible();
+  await expect(page.getByText('项目启动 · 修订 1', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: '验证交付物', exact: true }).click();
   await expect(page.getByRole('heading', { name: '检查项' })).toBeVisible();
 });

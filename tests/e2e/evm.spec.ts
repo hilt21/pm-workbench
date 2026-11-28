@@ -35,8 +35,8 @@ test('reference and tool are keyboard accessible on the project base path', asyn
   await expect(page.getByText('0.89', { exact: true })).toBeVisible();
 
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: '返回方法 Reference' })).toBeFocused();
-  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: '跳转到内容', exact: true })).toBeFocused();
+  await page.getByRole('link', { name: '查看挣值管理方法', exact: true }).press('Tab');
   await expect(page.locator('#pv')).toBeFocused();
   await expect(page.locator('#pv')).toHaveCSS('outline-style', 'solid');
   await page.keyboard.press('Tab');
@@ -46,6 +46,20 @@ test('reference and tool are keyboard accessible on the project base path', asyn
   await page.getByText('结构化结果').press('Enter');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   await page.screenshot({ path: 'test-results/evm-mobile.png', fullPage: true });
+});
+
+test('invalid input gets field feedback and corrected costs update the budget interpretation', async ({ page }) => {
+  await page.goto(tool);
+  await expect(page.locator('astro-island')).not.toHaveAttribute('ssr', '');
+  const cost = page.getByRole('textbox', { name: 'AC 实际成本', exact: true });
+  await cost.fill('');
+  await expect(cost).toHaveAttribute('aria-invalid', 'true');
+  await expect(cost).toHaveAccessibleDescription('请输入金额。');
+  await expect(page.getByRole('button', { name: '导出结果 JSON' })).toBeDisabled();
+  await cost.fill('120');
+  await expect(cost).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByText('按当前成本效率，预测完工成本高于预算 100 万元。')).toBeVisible();
+  await expect(page.getByRole('button', { name: '导出结果 JSON' })).toBeEnabled();
 });
 
 test('Browser and CLI return the same JSON without transmitting or storing inputs', async ({ page, context }) => {
