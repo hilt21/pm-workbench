@@ -30,6 +30,7 @@ type RunState = {
   approval: Approval | null;
 };
 export const maxBackupBytes = 5 * 1024 * 1024;
+export const maxBackupFileBytes = 2 * maxBackupBytes;
 
 function error(code: string, message: string) {
   return { ok: false as const, code, message };
@@ -184,12 +185,14 @@ export function replay(backup: Backup): RunState {
   return state;
 }
 
-function assertPayloadSize(json: string) {
-  if (new TextEncoder().encode(json).length > maxBackupBytes) throw new Error('备份超过 5 MiB。');
+function assertHistorySize(events: Backup['events']) {
+  if (new TextEncoder().encode(JSON.stringify(events)).length > maxBackupBytes) {
+    throw new Error('工作区事件数据超过 5 MiB。');
+  }
 }
 
 export function parseBackup(json: string): Backup {
-  assertPayloadSize(json);
+  if (new TextEncoder().encode(json).length > maxBackupFileBytes) throw new Error('备份文件超过 10 MiB。');
   const raw: unknown = JSON.parse(json);
   const pending: { value: unknown; depth: number }[] = [{ value: raw, depth: 0 }];
   for (const entry of pending) {
@@ -200,6 +203,7 @@ export function parseBackup(json: string): Backup {
   }
   const result = backupSchema.safeParse(raw);
   if (!result.success) throw new Error('备份结构或版本不受支持。');
+  assertHistorySize(result.data.events);
   replay(result.data);
   return result.data;
 }
@@ -214,7 +218,7 @@ export function addEvent(backup: Backup, action: Action, at: string) {
   const event = { at, revision: state.revision + 1, action: parsed.data };
   const updated = { ...backup, events: [...backup.events, event] };
   try {
-    assertPayloadSize(JSON.stringify(updated));
+    assertHistorySize(updated.events);
   } catch {
     return error('BACKUP_LIMIT', '已达工作区数据大小上限。请导出备份。');
   }

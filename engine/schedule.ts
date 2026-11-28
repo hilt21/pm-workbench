@@ -5,19 +5,30 @@ import { issue, uniqueIds } from './tool-checks.ts';
 type CpmInput = z.infer<typeof cpmInput>;
 const pathLimit = 128;
 
+function decimalParts(duration: number) {
+  const [mantissa, exponent = '0'] = duration.toString().split('e');
+  const [whole, fraction = ''] = mantissa.split('.');
+  return { coefficient: BigInt(whole + fraction), exponent: Number(exponent) - fraction.length };
+}
+
 export function calculateCriticalPath({ activities }: CpmInput) {
   const duplicate = uniqueIds('activities', activities);
   if (duplicate) return { problem: duplicate };
 
-  const nodes = new Map(activities.map(activity => [activity.id, {
+  // A shared decimal unit keeps path equality and total float exact until results are serialized.
+  const durations = activities.map(activity => decimalParts(activity.duration));
+  const exponent = Math.min(...durations.map(duration => duration.exponent));
+  const toNumber = (units: bigint) => Number(units.toString() + 'e' + exponent);
+  const nodes = new Map(activities.map((activity, index) => [activity.id, {
     ...activity,
+    durationUnits: durations[index].coefficient * 10n ** BigInt(durations[index].exponent - exponent),
     successors: [] as string[],
     incoming: activity.predecessors.length,
-    earliestStart: 0,
-    earliestFinish: 0,
-    latestStart: 0,
-    latestFinish: 0,
-    totalFloat: 0,
+    earliestStart: 0n,
+    earliestFinish: 0n,
+    latestStart: 0n,
+    latestFinish: 0n,
+    totalFloat: 0n,
   }]));
   for (const [index, activity] of activities.entries()) {
     const seen = new Set<string>();
@@ -32,39 +43,37 @@ export function calculateCriticalPath({ activities }: CpmInput) {
   }
 
   const order = [...nodes.values()].filter(node => node.incoming === 0);
-  let projectDuration = 0;
+  let projectDuration = 0n;
   for (const node of order) {
-    node.earliestFinish = node.earliestStart + node.duration;
-    if (!Number.isFinite(node.earliestFinish) || (node.duration > 0 && node.earliestFinish === node.earliestStart)) {
+    node.earliestFinish = node.earliestStart + node.durationUnits;
+    const finish = toNumber(node.earliestFinish);
+    if (!Number.isFinite(finish) || (node.duration > 0 && finish === toNumber(node.earliestStart))) {
       return { problem: issue('NUMERIC_OVERFLOW', ['activities'], '工期计算超出数值范围或精度') };
     }
-    projectDuration = Math.max(projectDuration, node.earliestFinish);
+    if (node.earliestFinish > projectDuration) projectDuration = node.earliestFinish;
     for (const id of node.successors) {
       const next = nodes.get(id)!;
-      next.earliestStart = Math.max(next.earliestStart, node.earliestFinish);
+      if (node.earliestFinish > next.earliestStart) next.earliestStart = node.earliestFinish;
       next.incoming -= 1;
       if (next.incoming === 0) order.push(next);
     }
   }
   if (order.length !== nodes.size) return { problem: issue('CYCLE', ['activities'], '活动依赖包含环') };
 
-  // Use the magnitude of the project timeline to account for floating-point drift.
-  const tolerance = projectDuration * Number.EPSILON * order.length * 2;
-  const sameTime = (first: number, second: number) => Math.abs(first - second) <= tolerance;
   for (const node of order.reverse()) {
-    node.latestFinish = node.successors.length === 0
-      ? projectDuration
-      : Math.min(...node.successors.map(id => nodes.get(id)!.latestStart));
-    node.latestStart = node.latestFinish - node.duration;
-    if (sameTime(node.latestStart, node.earliestStart)) node.latestStart = node.earliestStart;
-    if (sameTime(node.latestFinish, node.earliestFinish)) node.latestFinish = node.earliestFinish;
+    node.latestFinish = projectDuration;
+    for (const id of node.successors) {
+      const next = nodes.get(id)!;
+      if (next.latestStart < node.latestFinish) node.latestFinish = next.latestStart;
+    }
+    node.latestStart = node.latestFinish - node.durationUnits;
     node.totalFloat = node.latestStart - node.earliestStart;
   }
 
-  const critical = [...nodes.values()].filter(node => node.totalFloat === 0);
+  const critical = [...nodes.values()].filter(node => node.totalFloat === 0n);
   const criticalSuccessors = new Map(critical.map(node => [node.id, node.successors.filter(id => {
     const next = nodes.get(id)!;
-    return next.totalFloat === 0 && sameTime(node.earliestFinish, next.earliestStart);
+    return next.totalFloat === 0n && node.earliestFinish === next.earliestStart;
   })]));
   const criticalPaths: string[][] = [];
   function visit(id: string, prefix: string[]) {
@@ -79,9 +88,13 @@ export function calculateCriticalPath({ activities }: CpmInput) {
 
   return {
     metrics: {
-      projectDuration,
-      activities: [...nodes.values()].map(({ id, name, duration, earliestStart, earliestFinish, latestStart, latestFinish, totalFloat }) =>
-        ({ id, name, duration, earliestStart, earliestFinish, latestStart, latestFinish, totalFloat })),
+      projectDuration: toNumber(projectDuration),
+      activities: [...nodes.values()].map(node => ({
+        id: node.id, name: node.name, duration: node.duration,
+        earliestStart: toNumber(node.earliestStart), earliestFinish: toNumber(node.earliestFinish),
+        latestStart: toNumber(node.latestStart), latestFinish: toNumber(node.latestFinish),
+        totalFloat: toNumber(node.totalFloat),
+      })),
       criticalIds: critical.map(node => node.id),
       criticalEdges: [...criticalSuccessors].flatMap(([source, targets]) => targets.map(target => ({ source, target }))),
       criticalPaths: criticalPaths.slice(0, pathLimit),

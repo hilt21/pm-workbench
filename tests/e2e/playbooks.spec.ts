@@ -2,8 +2,9 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
 import examples from '../../fixtures/playbook-examples.json' with { type: 'json' };
-import { addEvent, createWorkspace } from '../../engine/playbook.ts';
+import { addEvent, createWorkspace, maxBackupBytes } from '../../engine/playbook.ts';
 import { playbookRegistry } from '../../playbooks/registry.ts';
+import { workspaceEventLimit } from '../../schemas/workspace.ts';
 
 const base = '/pm-workbench/playbooks/';
 const runner = (page: Page) => page.getByTestId('run-status');
@@ -121,6 +122,100 @@ test('stale tabs cannot overwrite a committed workspace revision', async ({ page
   await expect(runner(other)).toHaveText('草稿');
   await other.getByRole('button', { name: '打开 同一项目' }).click();
   await expect(runner(other)).toHaveText('进行中');
+});
+
+test('opening another workspace preserves the edited draft in the current workspace', async ({ page }) => {
+  await visit(page);
+  await create(page, '备用项目');
+  await page.getByText('创建或导入工作区', { exact: true }).click();
+  await create(page, '当前项目');
+  await page.getByRole('button', { name: '开始', exact: true }).click();
+  await page.getByLabel('业务需要', { exact: true }).fill('尚未手动保存的输入');
+  await page.getByRole('button', { name: '打开 备用项目' }).click();
+  await expect(runner(page)).toHaveText('草稿');
+  await page.getByRole('button', { name: '打开 当前项目' }).click();
+  await expect(page.getByLabel('业务需要', { exact: true })).toHaveValue('尚未手动保存的输入');
+  await page.getByLabel('业务需要', { exact: true }).fill('待放弃的修改');
+  await page.getByRole('button', { name: '还原已保存输入' }).click();
+  await expect(page.getByLabel('业务需要', { exact: true })).toHaveValue('尚未手动保存的输入');
+});
+
+test('a failed validation transaction leaves the run editable and permits retry', async ({ page }) => {
+  await visit(page);
+  await create(page, '验证回滚');
+  await page.getByRole('button', { name: '开始', exact: true }).click();
+  await expect(runner(page)).toHaveText('进行中');
+  await page.evaluate(() => {
+    const add = IDBObjectStore.prototype.add;
+    IDBObjectStore.prototype.add = function (value, key) {
+      const request = add.call(this, value, key);
+      if (this.name === 'events' && value.action?.type === 'finish-validation') {
+        IDBObjectStore.prototype.add = add;
+        add.call(this, value, key);
+      }
+      return request;
+    };
+  });
+  await page.getByRole('button', { name: '验证交付物', exact: true }).click();
+  await expect(page.getByRole('status')).not.toHaveText('');
+  await expect(runner(page)).toHaveText('进行中');
+  await expect(page.getByText('进行中 · 项目启动 · 修订 1', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: '验证交付物', exact: true }).click();
+  await expect(page.getByRole('heading', { name: '检查项' })).toBeVisible();
+});
+
+test('a large valid workspace exports a backup that can be imported again', async ({ page }) => {
+  await visit(page);
+  const date = '2026-11-28T00:00:00.000Z';
+  const stakeholders = Array.from({ length: 200 }, (_, index) => ({
+    id: 'S' + index, name: '角色' + index, power: 'low', interest: 'high', rationale: 'x'.repeat(2000),
+  }));
+  let backup = createWorkspace('large-demo', '容量测试', 'project-initiation', date);
+  for (const action of [
+    { type: 'start' },
+    { type: 'save-step', stepId: 'need', input: examples['project-initiation'].need },
+    ...Array.from({ length: 12 }, () => ({ type: 'save-step' as const, stepId: 'stakeholders', input: { stakeholders } })),
+    { type: 'begin-validation' },
+  ] as const) {
+    const result = addEvent(backup, action, date);
+    if (!result.ok) throw new Error(result.message);
+    backup = result.backup;
+  }
+  const legacy = JSON.stringify(backup, null, 2);
+  expect(Buffer.byteLength(legacy)).toBeGreaterThan(maxBackupBytes);
+  await importFile(page, legacy);
+  await expect(page.getByRole('heading', { name: '容量测试（导入）', exact: true })).toBeVisible();
+  await expect(runner(page)).toHaveText('进行中');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: '导出备份', exact: true }).click();
+  const stream = await (await download).createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  const bytes = Buffer.concat(chunks);
+  expect(bytes.length).toBeLessThanOrEqual(maxBackupBytes);
+  await importFile(page, bytes.toString());
+  await expect(page.getByRole('heading', { name: '容量测试（导入）（导入）', exact: true })).toBeVisible();
+});
+
+test('a full legacy workspace with interrupted validation remains recoverable as history', async ({ page }) => {
+  await visit(page);
+  const at = '2026-11-28T00:00:00.000Z';
+  const backup = createWorkspace('full-demo', '已达上限', 'project-initiation', at);
+  backup.events = [
+    { revision: 1, at, action: { type: 'start' } },
+    ...Array.from({ length: workspaceEventLimit - 2 }, (_, index) => ({
+      revision: index + 2, at,
+      action: { type: 'save-step' as const, stepId: 'need', input: examples['project-initiation'].need },
+    })),
+    { revision: workspaceEventLimit, at, action: { type: 'begin-validation' } },
+  ];
+  await importFile(page, JSON.stringify(backup));
+  await expect(runner(page)).toHaveText('检查中断');
+  await expect(page.getByRole('status')).toContainText('已达工作区事件上限');
+  await expect(page.getByRole('button', { name: '导出备份', exact: true })).toBeEnabled();
+  await visit(page);
+  await page.getByRole('button', { name: '打开 已达上限（导入）' }).click();
+  await expect(runner(page)).toHaveText('检查中断');
 });
 
 test('bad imports preserve existing workspaces and a failed commit rolls back all stores', async ({ page }) => {

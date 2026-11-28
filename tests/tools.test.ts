@@ -131,6 +131,19 @@ describe('registered tool contracts', () => {
     });
   });
 
+  it('CPM preserves positive float and recognizes equal decimal paths', () => {
+    const run = findTool('critical-path')!.run;
+    const task = (id: string, duration: number, predecessors: string[] = []) => ({ id, name: id, duration, predecessors });
+    expect(run({ unit: 'ms', activities: [task('A', 1e15), task('B', 1e15 - 1), task('C', 0, ['B'])] }))
+      .toMatchObject({ ok: true, metrics: {
+        criticalPaths: [['A']],
+        activities: [expect.objectContaining({ totalFloat: 0 }), expect.objectContaining({ totalFloat: 1 }),
+          expect.objectContaining({ totalFloat: 1 })],
+      } });
+    expect(run({ unit: 'day', activities: [task('A', 0.3), task('B', 0.1), task('C', 0.2, ['B'])] }))
+      .toMatchObject({ ok: true, metrics: { projectDuration: 0.3, criticalPaths: [['A'], ['B', 'C']] } });
+  });
+
   it('PERT handles a finite estimate where the raw weighted sum would overflow', () => {
     const result = findTool('pert-estimation')!.run({
       unit: 'day', optimistic: 1e308, mostLikely: 1e308, pessimistic: 1e308,

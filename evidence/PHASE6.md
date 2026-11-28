@@ -24,6 +24,24 @@
 - 2026-11-28，所有者批准将真人试用列为开发完成后的 UX 验证。当前实际样本数为 0。工程验收和发布就绪使用 G1 至 G9 的证据。试用仍以每类任务至少 3 名试用者为目标。[试用任务与记录要求](../docs/VERIFICATION.md#3-post-development-usability-validation)
 - 本地 Unix socket 限制阻止 AT-SPI 完成页面朗读。Ubuntu 24.04 的 Orca 46.1 测试读出浏览器窗口和地址栏。Ubuntu 26.04 的 Orca 51.1 在首次页面朗读中读出了 PERT 的「乐观值」「悲观值」以及工作区的下拉框标签。验收脚本使用表单焦点和 Tab 核对顺序，并通过 Orca 的 Where Am I 命令取得实际语音。通过条件为日志中的「乐观值」「最可能值」「工作区名称」全部匹配。候选 PR 记录确切提交和原生测试结果。
 
+## 2026-11-28 合并前复审
+
+复审基线为 `e0c9d963790f5461248129606c3ec43d772910c1`。在独立检出中安装锁定依赖，并用合成数据复现以下问题。
+
+| 范围 | 原提交的实测结果 | 修复及回归 |
+|---|---|---|
+| 工作区切换 | 填写「业务需要」后打开另一个工作区，重新打开原工作区时输入为空。 | 更换工作区前保存待编辑输入。保存失败时保留当前编辑，可显式还原已保存输入。 |
+| 验证写入 | 为结束验证的事件写入制造真实 IndexedDB 键冲突。旧版保留已提交的开始验证事件，界面停在「检查中」。 | 开始与结束事件使用一个事务。写入失败后仍处于原修订的「进行中」，可以直接重试。 |
+| 备份恢复 | 用合法的 200 名合成相关方重复保存 12 次。浏览器导出 5,247,318 字节，超过原导入上限 5,242,880 字节。 | 导出紧凑 JSON。导入接受 10 MiB 内的文件，事件数据限 5 MiB。复测旧格式、大型备份往返以及第 400 个事件处中断的历史恢复。 |
+| CPM | 合成计划的支线有 1 毫秒总时差，浮点容差将该支线列为关键路径。 | 用统一十进制单位计算时差与路径。在相同用例中保留 1 毫秒时差，并核对 0.1 + 0.2 与 0.3 的并列路径。 |
+| 发布 SHA | 原发布工作流用 job 条件跳过不匹配的输入，GitHub 将跳过的检查显示为成功。 | 检出前明确验证分支和批准的 SHA。本地执行该步骤，匹配的 `main` 返回 0，错误 SHA、非 `main`、空 SHA 均返回 1。 |
+
+使用 Node 24.22.3、Playwright 1.56.1 和 Chromium 141 在本地复验。11 项 Node 原生测试、62 项 Vitest、6 项内容编译、29 项 Playwright、类型检查和正式包验证通过。固定查询 20/20 位于首位。正式包 57 个 HTML 页面、217 个文件。本轮 `npm audit` 返回 0 项已知漏洞。[工作区测试](../tests/e2e/playbooks.spec.ts) · [工具测试](../tests/tools.test.ts)
+
+三个 Playbook 的直接 CLI stdout 与复审基线逐字节相同。将解析后的 JSON 按键排序，以紧凑 UTF-8 文本计算 SHA-256，三组摘要均匹配 OpenCode 与 Pi 留存的六条实际成功事件。[Agent 工具事件](phase5-agent-events.json)
+
+16 条认证映射经过官方文档复核。PMP 的 WBS、范围基准、成本基准和 EVM 保留相关实践分类。CAPM 大纲明确提到 CPM、用户故事、追溯矩阵、产品待办事项及验收标准。PMBOK 第八版的两条映射继续定位于公开概览。[PMI PMP 大纲](https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf) · [PMI CAPM 大纲](https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/capm20ecofinal.pdf) · [PMI PMBOK 概览](https://www.pmi.org/standards/pmbok)
+
 ## 复现
 
 ```sh

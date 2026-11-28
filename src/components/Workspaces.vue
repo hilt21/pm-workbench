@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, shallowRef } from 'vue';
 import { z } from 'zod';
-import { addEvent, createWorkspace, maxBackupBytes, parseBackup, replay } from '../../engine/playbook.ts';
+import { addEvent, createWorkspace, maxBackupFileBytes, parseBackup, replay } from '../../engine/playbook.ts';
 import { findPlaybook, playbookRegistry } from '../../playbooks/registry.ts';
 import type { Action, Backup } from '../../schemas/workspace.ts';
 import examples from '../../fixtures/playbook-examples.json';
@@ -35,7 +35,7 @@ const stepRecord = computed(() => step.value && state.value?.steps[step.value.id
 const dependenciesReady = computed(() => step.value?.dependsOn.every(id => state.value?.steps[id].status === 'ready'));
 const stateLabels = {
   draft: '草稿', in_progress: '进行中', paused: '已暂停',
-  validating: '检查中', needs_review: '待人工审核', completed: '已批准',
+  validating: '检查中断', needs_review: '待人工审核', completed: '已批准',
 } as const;
 const stepLabels = { pending: '待输入', ready: '已通过步骤检查', stale: '待更新', blocked: '输入需要修订' };
 
@@ -79,6 +79,7 @@ async function useWorkspace(value: Backup) {
 }
 
 async function attempt(action: () => Promise<void>) {
+  if (busy.value) return;
   busy.value = true;
   message.value = '';
   try {
@@ -90,18 +91,32 @@ async function attempt(action: () => Promise<void>) {
   }
 }
 
-async function commit(action: Action) {
-  const before = backup.value!;
-  const applied = addEvent(before, action, new Date().toISOString());
+function appendAction(value: Backup, action: Action) {
+  const applied = addEvent(value, action, new Date().toISOString());
   if (!applied.ok) throw new Error(applied.message);
-  await saveWorkspace(applied.backup, before.events.length);
-  backup.value = applied.backup;
+  return applied.backup;
+}
+
+function recoverInterruptedValidation(value: Backup) {
+  if (replay(value).status !== 'validating') return { backup: value, message: '' };
+  const recovered = addEvent(value, { type: 'recover-validation' }, new Date().toISOString());
+  return recovered.ok
+    ? { backup: recovered.backup, message: '上次检查中断，请重新验证。' }
+    : { backup: value, message: recovered.message };
+}
+
+async function commit(...actions: Action[]) {
+  const before = backup.value!;
+  const after = actions.reduce(appendAction, before);
+  await saveWorkspace(after, before.events.length);
+  backup.value = after;
   rows.value = await listWorkspaces();
 }
 
 async function create() {
   await attempt(async () => {
     const value = createWorkspace(crypto.randomUUID(), name.value, choice.value, new Date().toISOString());
+    await saveDraft();
     await saveWorkspace(value, null);
     rows.value = await listWorkspaces();
     await useWorkspace(value);
@@ -111,13 +126,13 @@ async function create() {
 
 async function open(id: string) {
   await attempt(async () => {
+    await saveDraft();
     const value = await openWorkspace(id);
     if (!value) throw new Error('工作区不存在。');
-    await useWorkspace(value);
-    if (state.value?.status === 'validating') {
-      await commit({ type: 'recover-validation' });
-      message.value = '上次检查中断，请重新验证。';
-    }
+    const restored = recoverInterruptedValidation(value);
+    if (restored.backup !== value) await saveWorkspace(restored.backup, value.events.length);
+    await useWorkspace(restored.backup);
+    message.value = restored.message;
   });
 }
 
@@ -126,10 +141,14 @@ async function saveStep() {
   dirty.value = false;
 }
 
+async function saveDraft() {
+  if (dirty.value) await saveStep();
+}
+
 async function select(id: string) {
   if (id === selectedStep.value) return;
   await attempt(async () => {
-    if (dirty.value && state.value?.status === 'in_progress') await saveStep();
+    await saveDraft();
     selectStep(id);
   });
 }
@@ -142,16 +161,15 @@ function loadExample() {
 
 function change(action: Action) {
   return attempt(async () => {
-    if (action.type === 'pause' && dirty.value) await saveStep();
+    if (action.type === 'pause') await saveDraft();
     await commit(action);
   });
 }
 
 function validate() {
   return attempt(async () => {
-    if (dirty.value) await saveStep();
-    await commit({ type: 'begin-validation' });
-    await commit({ type: 'finish-validation' });
+    await saveDraft();
+    await commit({ type: 'begin-validation' }, { type: 'finish-validation' });
     message.value = state.value?.status === 'needs_review' ? '规则检查通过。请审核交付物。' : '请处理下方检查项。';
   });
 }
@@ -166,21 +184,22 @@ function approve() {
 function importBackup() {
   return attempt(async () => {
     const file = backupFile.value;
-    if (!file || file.size > maxBackupBytes) throw new Error('请选择不超过 5 MiB 的 JSON 备份。');
+    if (!file || file.size > maxBackupFileBytes) throw new Error('请选择不超过 10 MiB 的 JSON 备份文件。');
     const previous = parseBackup(await file.text());
-    const value = parseBackup(JSON.stringify({
+    const imported: Backup = {
       ...previous,
       workspace: {
         ...previous.workspace, id: crypto.randomUUID(), importedFrom: previous.workspace.id,
         name: previous.workspace.name.slice(0, 115) + '（导入）',
       },
-    }));
-    await saveWorkspace(value, null);
+    };
+    const restored = recoverInterruptedValidation(imported);
+    await saveDraft();
+    await saveWorkspace(restored.backup, null);
     rows.value = await listWorkspaces();
-    await useWorkspace(value);
-    if (state.value?.status === 'validating') await commit({ type: 'recover-validation' });
+    await useWorkspace(restored.backup);
     backupFile.value = undefined;
-    message.value = '已将备份恢复到新工作区。';
+    message.value = '已将备份恢复到新工作区。' + restored.message;
   });
 }
 
@@ -246,7 +265,7 @@ onMounted(() => attempt(async () => { rows.value = await listWorkspaces(); }));
       </template>
       <button v-if="state.status === 'needs_review' || state.status === 'completed'" type="button" class="secondary"
         :disabled="busy" @click="change({ type: 'reopen' })">重新编辑</button>
-      <button type="button" class="secondary" @click="downloadJson(backup, backup.workspace.id + '-backup.json')">导出备份</button>
+      <button type="button" class="secondary" @click="downloadJson(backup, backup.workspace.id + '-backup.json', 0)">导出备份</button>
     </div>
 
     <ol class="step-list" aria-label="工作流步骤">
@@ -266,11 +285,15 @@ onMounted(() => attempt(async () => { rows.value = await listWorkspaces(); }));
       <p v-if="!dependenciesReady">此步骤需要先完成前置步骤。</p>
       <template v-if="state.status === 'in_progress' && dependenciesReady">
         <form novalidate @submit.prevent="attempt(saveStep)">
-          <ToolFields :shape="shape" :value="editor" field-id="step-input" label="步骤输入" root
-            @update="editor = $event; dirty = true" />
+          <fieldset :disabled="busy" class="step-editor">
+            <ToolFields :shape="shape" :value="editor" field-id="step-input" label="步骤输入" root
+              @update="editor = $event; dirty = true" />
+          </fieldset>
           <div class="actions">
             <button type="submit" :disabled="busy">保存步骤</button>
             <button type="button" :disabled="busy" class="secondary" @click="loadExample">填入示例</button>
+            <button v-if="dirty" type="button" :disabled="busy" class="secondary"
+              @click="selectStep(selectedStep)">还原已保存输入</button>
           </div>
         </form>
       </template>
@@ -330,6 +353,7 @@ onMounted(() => attempt(async () => { rows.value = await listWorkspaces(); }));
 .workspace-grid { display: grid; gap: .75rem; max-width: 40rem; margin-block: 1rem; }
 .workspace-grid label { display: grid; gap: .25rem; }
 .workspace-grid button { justify-self: start; }
+.step-editor { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 .step-list { padding-inline-start: 1.4rem; }
 .step-list li { margin-block: .45rem; }
 .step-list small { display: inline-block; margin-inline-start: .5rem; }
