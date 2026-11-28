@@ -4,6 +4,8 @@
 
 [PR #1](https://github.com/hilt21/pm-workbench/pull/1) 的 [首次 CI](https://github.com/hilt21/pm-workbench/actions/runs/46094043768) 在静态路由生成时遇到 `_zod` 错误。升级 Astro、Starlight 和 Vue，提交锁文件，并用隔离目录运行审核预览。CI 从锁文件安装依赖，日志保留测试结果。远程结果见 [PR Checks](https://github.com/hilt21/pm-workbench/pull/1/checks)。
 
+[第二轮 CI](https://github.com/hilt21/pm-workbench/actions/runs/46097355355) 通过依赖安装、单元测试、内容门槛、预览构建和类型检查。当时的 `ubuntu-latest` 使用 Ubuntu 26.04，Playwright 1.56.1 无法安装 Chromium Headless Shell。工作流固定到该版本支持的 Ubuntu 24.04。
+
 | ID | 状态 | 证据 |
 |---|---|---|
 | P1-01 | 待人工审核 | EVM 0.1.0 预览 HTML 已构建，显示工具入口、版本和边界。[审核正文与来源定位](../knowledge/earned-value-management.md)。 |
