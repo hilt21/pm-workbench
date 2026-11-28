@@ -71,6 +71,14 @@ test('Browser and CLI return the same JSON without transmitting or storing input
     });
   }
 
+  await page.locator('#pv').fill('200');
+  await page.locator('#ev').fill('200');
+  await page.locator('#ac').fill('225');
+  await expect(page.getByText('AC 实际成本（完工情形）')).toBeVisible();
+  await expect(page.getByText('225.00 万元', { exact: true })).toBeVisible();
+  await expect(page.getByText('请根据项目记录核实是否完工，以及最终成本。')).toBeVisible();
+  await expect(page.getByText('EAC 预测完工成本')).toHaveCount(0);
+
   await page.locator('#ev').fill('80');
   await page.locator('#unit').fill('synthetic-local-unit');
   const downloadEvent = page.waitForEvent('download');

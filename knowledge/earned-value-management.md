@@ -5,6 +5,9 @@ version: 0.1.0
 reviewStatus: in_review
 tool: evm-calculator
 sources:
+  - https://www.pmi.org/standards/earned-value-management
+  - https://www.pmi.org/blog/earned-value-management
+  - https://www.pmi.org/learning/library/evm-cpm-evaluate-project-performance-6355
   - https://www.energy.gov/projectmanagement/earned-value-management
   - https://www.energy.gov/documents/doe-evms-gold-card-20190710pdf
   - https://www.energy.gov/documents/integrated-project-management-using-earned-value-management-system
@@ -16,14 +19,17 @@ EVM 用计划价值（PV）、挣值（EV）、实际成本（AC）和完工预�
 ## 实操
 1. 核对数据使用相同的单位和获批基准。
 2. 计算 CV = EV − AC，SV = EV − PV，CPI = EV / AC，SPI = EV / PV。
-3. 如未来成本效率保持不变，使用 EAC = BAC / CPI 作为条件性预测。
-4. 结合剩余工作、风险和实际进度复核预测。
+3. 若预计剩余工作延续当前累计 CPI，且 CPI 大于 0，使用 EAC = BAC / CPI 预测完工总成本。
+4. 如果剩余工作的成本效率预计会变化，结合实际进度和风险重新估算剩余成本 ETC，再用 EAC = AC + ETC 复核完工预测。
 
 ## 边界
-零分母对应未定义指标。SV 是价值偏差，不能直接解释为延迟天数。工具拒绝 PV 或 EV 超过 BAC 的数据以要求用户先核对基准；这是产品约束。若 EV = BAC 且 BAC > 0，工具将 AC 单独标记为完工实际成本，不输出预测 EAC。所有输出都不能验证真实项目基准是否准确。
+- 分母为零时，相关指标未定义。CPI 未定义或为零时，工具不给出 CPI 法的完工预测。
+- SV 用预算价值的单位表达进度偏差。核对实际延误需要查看计划日期和关键路径。
+- 工具要求 PV 和 EV 均不超过 BAC。超过时先核对范围、基准和报告日期。这是 PM Workbench 的输入校验规则。
+- 当 EV = BAC 且 BAC > 0，累计挣值达到完工预算。工具按完工情形单列截至报告日的 AC，并停止给出条件性 EAC。是否实际完工以及最终成本仍由项目记录确认。
 
 ## 案例
 PV=100、EV=80、AC=90、BAC=200：CV=-10、SV=-20、CPI=8/9、SPI=0.8，条件性 EAC=225。
 
 ## 来源定位
-美国能源部 EVM 概览说明方法的适用范围。DOE EVMS Gold Card 的 Variances 和 Performance Indices 两节列出 CV、SV、CPI 和 SPI。DOE G 413.3-10B 第 46 页的 CPI 累计法给出条件性完工估算。NASA PP&C Glossary 的 EVM、CPI、SPI 条目和 EVM Tutorial 补充术语与应用背景。
+PMI 的 EVM 标准公开概览说明方法的目的。PMI 公开文章 *Earned Value Management: Reading the Numbers* 的术语表和完工预测章节列出核心公式及其假设。PMI Learning Library 的 *The Earned Schedule* 说明常见完工预测假设和用时间衡量进度的区别。DOE EVMS Gold Card 与 DOE G 413.3-10B 第 46 页提供交叉验证，NASA PP&C Glossary 与 EVM Tutorial 补充术语与应用背景。

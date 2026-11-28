@@ -21,7 +21,7 @@ const metricLabels = [
   ['cpi', 'CPI 成本绩效指数', false],
   ['spi', 'SPI 进度绩效指数', false],
   ['eac', 'EAC 预测完工成本', true],
-  ['actualCostAtCompletion', '完工实际成本', true],
+  ['actualCostAtCompletion', 'AC 实际成本（完工情形）', true],
 ] as const;
 const warningMessages: Record<string, string> = {
   ZERO_AC: 'AC 为 0，CPI 未定义。',
@@ -72,7 +72,7 @@ function download() {
             <dd>{{ metric.value }}</dd>
           </template>
         </dl>
-        <p v-if="result.completed">请核实项目是否实际完工。</p>
+        <p v-if="result.completed">请根据项目记录核实是否完工，以及最终成本。</p>
         <p v-else>条件性 EAC 假设未来成本效率等于当前 CPI。</p>
         <ul v-if="result.warnings.length">
           <li v-for="code in result.warnings" :key="code">{{ warningMessages[code] ?? code }}</li>
