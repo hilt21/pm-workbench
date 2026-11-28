@@ -3,7 +3,7 @@
 项目管理知识库与实践工作台，面向项目经理、工程师、知识工作者和 AI Agent。独立项目，无 PMI 官方认可或背书。
 
 ## Status
-Phase 1 已合并。Phase 2 知识平台、Phase 3 交互工具和 Phase 4 Playbooks 已通过各自的验收。[Phase 1](evidence/PHASE1.md) · [Phase 2](evidence/PHASE2.md) · [Phase 3](evidence/PHASE3.md) · [Phase 4](evidence/PHASE4.md)
+Phase 1 已合并。Phase 2 知识平台、Phase 3 交互工具和 Phase 4 Playbooks、Phase 5 Agent 接入已通过各自的验收。[Phase 1](evidence/PHASE1.md) · [Phase 2](evidence/PHASE2.md) · [Phase 3](evidence/PHASE3.md) · [Phase 4](evidence/PHASE4.md) · [Phase 5](evidence/PHASE5.md)
 
 Approved: `hilt21/pm-workbench`; Astro + Starlight + Vue + TypeScript; local-first / GitHub Pages; code MIT, original educational content CC BY 4.0 (third-party material excluded); Chinese default with English terminology.
 
@@ -41,7 +41,7 @@ npm run --silent pmw -- validate evm-input --input fixtures/evm-01.json --json
 
 各工具的输入和结果 Schema 由 `/pm-workbench/api/v1/tools/<id>.json` 公开。用 `--input -` 从 stdin 读取 JSON。
 
-在支持项目 `.agents/skills/` 的客户端中打开仓库根目录。OpenCode 可运行 `opencode debug skill` 检查 `earned-value-analysis` 是否可用。若客户端使用其他发现目录或 checkout 禁用了符号链接，从 [Skill 源目录](skills/earned-value-analysis/SKILL.md) 安装同一目录。Agent 验证使用合成样例，真实项目数据使用本地 CLI。
+Agent 可从 `/pm-workbench/for-agents/` 发现三项 Skill。支持 `.agents/skills/` 的客户端从仓库根目录加载 Skill。OpenCode 可用 `opencode debug skill` 检查发现情况，Pi 可运行 `/skill:project-initiation`。若客户端使用其他发现目录或 checkout 禁用了符号链接，安装源仓库的 `skills/<id>/`。用 `npm run --silent pmw -- list skills --json` 获取列表。用 `npm run --silent pmw -- playbook project-initiation --example --json` 运行合成案例。
 
 ## 本地工作区
 

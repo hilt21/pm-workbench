@@ -15,6 +15,7 @@ export default defineConfig({
         { label: '知识地图', link: '/map/' },
         { label: '工具', link: '/tools/' },
         { label: 'Playbooks', link: '/playbooks/' },
+        { label: 'For Agents', link: '/for-agents/' },
         { label: 'Reference / 方法', collapsed: true, items: [{ autogenerate: { directory: 'reference' } }] },
       ],
     }),

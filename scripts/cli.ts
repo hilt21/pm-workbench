@@ -3,6 +3,8 @@ import { error } from '../engine/evm.ts';
 import { findTool, toolMetadata, toolRegistry } from '../tools/registry.ts';
 import { findPlaybook, playbookMetadata, playbookRegistry } from '../playbooks/registry.ts';
 import { executePlaybook, parseBackup } from '../engine/playbook.ts';
+import examples from '../fixtures/playbook-examples.json' with { type: 'json' };
+import { loadSkills } from './skills.ts';
 import { evmTool } from './evm-tool.ts';
 
 function output(value: unknown, code = 0) {
@@ -15,9 +17,16 @@ function execute(args: string[]) {
   if (args.length === 2 && command === 'list' && target === '--json') {
     return output({ tools: toolRegistry.map(tool => tool.id) });
   }
+  if (args.length === 3 && command === 'list' && target === 'skills' && flag === '--json') {
+    return output({ skills: loadSkills().map(skill => skill.id) });
+  }
   const playbook = findPlaybook(command === 'describe' && target?.startsWith('playbook:') ? target.slice(9) : target);
   if (command === 'describe' && target?.startsWith('playbook:') && args.length === 3 && flag === '--json' && playbook) {
     return output(playbookMetadata(playbook));
+  }
+  if (command === 'playbook' && args.length === 4 && flag === '--example' && inputPath === '--json' && playbook) {
+    const result = executePlaybook(playbook.id, (examples as Record<string, unknown>)[playbook.id]);
+    return output(result, result.ok ? 0 : 2);
   }
   const playbookSchema = playbookRegistry.find(entry => ['playbook-' + entry.id + '-input', 'playbook-' + entry.id + '-result'].includes(target));
   const isBackup = command === 'validate' && target === 'workspace-backup';
