@@ -22,7 +22,7 @@
 - 用原锁文件重新构建 `becd40b6f14ade889bbeca10912fc8b4094865ef`。静态服务器在同一 `/pm-workbench/` 地址依次服务候选包、Phase 1、候选包。首页与 EVM 路由、API 三轮返回 200。工具数依次为 8、1、8。
 - 原创代码 MIT，原创知识 CC BY 4.0，来源材料按引用用途登记。axe-core 采用 MPL-2.0，锁定为仅测试依赖。正式包保留已安装生产依赖随包提供的许可证和 NOTICE。发布前再次核对 CAPM 官方页及 PMI 权利声明。
 - 本轮实际试用者样本数为 0。Playwright 的任务验证证据可复现，PRD 中每类任务至少三位试用者的目标仍待实人检验。
-- 本地原生 Orca 48.1 可启动并出具启动语音。执行环境的 Unix socket 限制阻止原生浏览器与 AT-SPI 完成页面朗读。候选 GitHub runner 执行相同关键标签的原生读屏测试。只有日志出现实际页面标签才算此项通过。
+- 本地原生 Orca 48.1 可启动并出具启动语音。执行环境的 Unix socket 限制阻止原生浏览器与 AT-SPI 完成页面朗读。Ubuntu 24 runner 的 Orca 46.1 测试读出浏览器窗口和 Firefox 地址栏。候选专用 job 将在 Guidepup 支持的 Ubuntu 26.04 环境核对实际页面标签。只有日志出现实际页面标签才算此项通过。
 
 ## 复现
 
@@ -39,4 +39,4 @@ PMW_REVIEW_PREVIEW=0 npm run test:e2e
 npm audit
 ```
 
-原生读屏复现使用安装了 Orca、Speech Dispatcher、D-Bus、Xvfb、Openbox 和 xdotool 的 Linux，在正式构建后安装 Playwright Firefox，再运行 `dbus-run-session -- xvfb-run -a bash scripts/screen-reader-smoke.sh`。[WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Orca](https://help.gnome.org/orca/introduction.html)
+原生读屏复现使用 Ubuntu 26.04、Orca、Firefox 和 Guidepup 0.40.0。工作流在临时目录安装读屏测试工具，使用独立的 Playwright 1.65.1。产品构建依赖保持由仓库锁文件确定。读屏运行只输出合成演示的实际语音记录。[读屏 job](../.github/workflows/phase1-verification.yml) · [Guidepup 兼容矩阵](https://www.guidepup.dev/docs/reference/support-matrix) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
