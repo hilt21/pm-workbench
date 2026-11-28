@@ -3,7 +3,7 @@
 项目管理知识库与实践工作台，面向项目经理、工程师、知识工作者和 AI Agent。独立项目，无 PMI 官方认可或背书。
 
 ## Status
-Phase 1 已合并。Phase 2 知识平台、Phase 3 交互工具和 Phase 4 Playbooks、Phase 5 Agent 接入已通过各自的验收。[Phase 1](evidence/PHASE1.md) · [Phase 2](evidence/PHASE2.md) · [Phase 3](evidence/PHASE3.md) · [Phase 4](evidence/PHASE4.md) · [Phase 5](evidence/PHASE5.md) · [v0.1.0 发布候选](evidence/PHASE6.md)
+Phase 1 已合并。Phase 2 至 6 已完成工程验收，由候选 PR #6 汇总。合并和正式发布分别待所有者批准。真人试用列为开发完成后的 UX 验证。[Phase 1](evidence/PHASE1.md) · [Phase 2](evidence/PHASE2.md) · [Phase 3](evidence/PHASE3.md) · [Phase 4](evidence/PHASE4.md) · [Phase 5](evidence/PHASE5.md) · [v0.1.0 发布候选](evidence/PHASE6.md)
 
 Approved: `hilt21/pm-workbench`; Astro + Starlight + Vue + TypeScript; local-first / GitHub Pages; code MIT, original educational content CC BY 4.0 (third-party material excluded); Chinese default with English terminology.
 

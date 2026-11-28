@@ -1,6 +1,6 @@
 # v0.1.0 发布准备与回滚
 
-候选版本通过 GitHub PR 对 `main` 提出。Phase 2 至 5 的 PR 分别保留隔离的审核范围与验收证据。使用候选 PR 的最终 SHA 和 CI 日志作合并决策。[发布验收记录](../evidence/PHASE6.md)
+候选版本通过 GitHub PR 对 `main` 提出。Phase 2 至 5 的 PR 分别保留隔离的审核范围与验收证据。使用候选 PR 的最终 SHA、G1 至 G9 的验收记录和 CI 日志作合并决策。开发完成后按 PRD 开展真人试用，结果用于后续迭代。[发布验收记录](../evidence/PHASE6.md) · [PRD](PRD.md#7-开发完成后的真人试用)
 
 ## 正式发布
 

@@ -71,4 +71,16 @@ All checks must pass, or report explicit blocker and get owner acceptance of a r
 | G8 Data | malformed import, stale revision, incompatible version, transaction rollback, deletion confirmation | Storage/adapter tests |
 | G9 Release | reviewed rights/license, lockfile, base-path deploy test, no secrets, minimal Actions permission, rollback | Release checklist + SHA |
 
-Evidence bundle: release SHA, environment, versions, test ID, fixture ID, expected/actual, pass/fail, logs, screenshots where relevant, unresolved risks and approval. Keep concise and reproducible. Do not retain user data in CI. Automated checks cover structure and calculation. The owner or delegated editorial reviewer signs off on repository content. In Playbook runs the user decides priorities and approves business outputs. For UX targets based on people, report actual sample size and results; do not claim representative market validation.
+Evidence bundle: release SHA, environment, versions, test ID, fixture ID, expected/actual, pass/fail, logs, screenshots where relevant, unresolved risks and approval. Keep concise and reproducible. Do not retain user data in CI. Automated checks cover structure and calculation. The owner or delegated editorial reviewer signs off on repository content. In Playbook runs the user decides priorities and approves business outputs.
+
+## 3. Post-development usability validation
+
+G1 through G9 define engineering acceptance and release readiness. Conduct the [PRD usability study](PRD.md#7-开发完成后的真人试用) after development, using a candidate or released build and synthetic data. The study target is at least three participants per task category.
+
+| Participant | Task |
+|---|---|
+| Project manager | Review a synthetic project's cost and schedule performance and export the health review. |
+| Engineer | Use Requirements and Acceptance to trace a requirement to an acceptance test. |
+| Knowledge worker | Find a method by alias and use its tool to interpret a result from the example. |
+
+Record the build SHA, actual sample size, completion rate and observed failure points per task. Use the findings to prioritize subsequent UX work.
