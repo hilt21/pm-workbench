@@ -6,6 +6,7 @@ export type InputShape = {
   minimum?: number;
   maximum?: number;
   maxItems?: number;
+  maxLength?: number;
   minItems?: number;
 };
 
@@ -19,6 +20,12 @@ export const fieldLabels: Record<string, string> = {
   responsibilities: '职责', requirements: '需求', priority: '优先级', deliverables: '交付物',
   tests: '测试', status: '测试状态', links: '追溯链接', requirementId: '需求 ID',
   targetType: '目标类型', targetId: '目标 ID',
+  need: '业务需要', objective: '目标', evidence: '证据', inScope: '范围内',
+  outOfScope: '范围外', constraints: '约束', sponsor: '发起人', lead: '负责人',
+  authorization: '授权假设', tailoringRationale: '裁剪理由', context: '业务情境',
+  criteria: '验收标准', conditions: '验收场景及条件', expected: '预期结果',
+  statusDate: '报告日期（YYYY-MM-DD）', scope: '项目范围', baselineVersion: '基准版本',
+  analysis: '偏差与风险分析', actions: '行动', owner: '责任人', due: '到期日期（YYYY-MM-DD）',
 };
 
 export const valueLabels: Record<string, string> = {

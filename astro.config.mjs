@@ -14,6 +14,7 @@ export default defineConfig({
       sidebar: [
         { label: '知识地图', link: '/map/' },
         { label: '工具', link: '/tools/' },
+        { label: 'Playbooks', link: '/playbooks/' },
         { label: 'Reference / 方法', collapsed: true, items: [{ autogenerate: { directory: 'reference' } }] },
       ],
     }),

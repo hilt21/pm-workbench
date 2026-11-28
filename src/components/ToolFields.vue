@@ -52,6 +52,8 @@ function numericValue(event: Event) {
     <input v-else-if="shape.type === 'number' || shape.type === 'integer'" :id="fieldId" type="number"
       :min="shape.minimum" :max="shape.maximum" :step="shape.type === 'integer' ? 1 : 'any'"
       :value="value" inputmode="decimal" autocomplete="off" @input="numericValue" />
+    <textarea v-else-if="(shape.maxLength ?? 0) >= 1000" :id="fieldId" :value="value" rows="3"
+      :maxlength="shape.maxLength" @input="emit('update', ($event.target as HTMLTextAreaElement).value)" />
     <input v-else :id="fieldId" :value="value" autocomplete="off"
       @input="emit('update', ($event.target as HTMLInputElement).value)" />
   </label>

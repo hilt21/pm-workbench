@@ -7,8 +7,11 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { stringify } from 'yaml';
+import { playbookRegistry } from '../playbooks/registry.ts';
 import { EvmInputSchema } from '../schemas/evm.ts';
 
+const methodDependencies = new Set(playbookRegistry.flatMap(playbook => playbook.steps.map(step => step.methodId)));
+const testEntries = index => index.methods.filter(entry => !methodDependencies.has(entry.id)).map(entry => entry.id);
 const generator = fileURLToPath(new URL('../scripts/generate.ts', import.meta.url));
 const sample = JSON.parse(readFileSync(new URL('../fixtures/evm-01.json', import.meta.url), 'utf8'));
 
@@ -52,6 +55,7 @@ function sandbox(t) {
   });
   mappings([]);
   sourceRegistry({});
+  for (const method of methodDependencies) entry(method);
   return { root, entry, mappings, sourceRegistry, api, read, generate };
 }
 
@@ -69,7 +73,7 @@ test('production guard and EVM schema retain their Phase 1 behavior', (t) => {
   assert.equal(existsSync(join(root, 'src/content/docs/reference/synthetic-method.md')), true);
   const index = api('index.json');
   assert.equal(index.preview, false);
-  assert.deepEqual(index.methods.map(({ id }) => id), ['synthetic-method']);
+  assert.deepEqual(testEntries(index), ['synthetic-method']);
   const tool = api('tools/evm-calculator.json');
   const schema = api(join('tools', tool.schema));
   const validate = new Ajv2020().compile(schema);
@@ -95,7 +99,7 @@ test('a new entry generates a page, stable link, related methods and indexed ali
   assert.deepEqual(method.related, ['entry-one']);
   assert.match(page, /项目方法/);
   assert.match(page, /\/pm-workbench\/reference\/entry-one\//);
-  assert.deepEqual(api('index.json').methods.map(({ id }) => id), ['entry-one', 'entry-two']);
+  assert.deepEqual(testEntries(api('index.json')), ['entry-one', 'entry-two']);
 });
 
 test('production exposes only approved direct or related mappings', (t) => {
@@ -150,4 +154,12 @@ test('a reference-only source needs a reviewed record before production', (t) =>
   const result = generate();
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /Unreviewed source or rights: sample-standard/);
+});
+
+test('Playbook publication requires each linked knowledge entry', (t) => {
+  const { root, generate } = sandbox(t);
+  const id = playbookRegistry[0].steps[0].methodId;
+  rmSync(join(root, 'knowledge', id + '.md'));
+  assert.match(generate().stderr, /Unknown knowledge ID business-need in project-initiation/);
+  assert.equal(existsSync(join(root, 'public')), false);
 });

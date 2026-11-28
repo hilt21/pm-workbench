@@ -1,0 +1,224 @@
+{
+  "project-initiation": {
+    "need": {
+      "need": "检验记录需要多次补录",
+      "objective": "在八周试点内减少补录时间",
+      "evidence": "合成抽样记录 T-01"
+    },
+    "stakeholders": {
+      "stakeholders": [
+        {
+          "id": "S1",
+          "name": "验收负责人",
+          "power": "high",
+          "interest": "high",
+          "rationale": "负责批准验收结果"
+        },
+        {
+          "id": "S2",
+          "name": "现场操作员",
+          "power": "low",
+          "interest": "high",
+          "rationale": "每天使用试验流程"
+        }
+      ]
+    },
+    "scope": {
+      "inScope": "单个检验工位",
+      "outOfScope": "批量报表",
+      "constraints": "共享试验台、八周"
+    },
+    "charter": {
+      "sponsor": "试点发起人",
+      "lead": "项目负责人",
+      "authorization": "获批后可安排试用",
+      "tailoringRationale": "采用两周反馈节奏并保留正式交接评审"
+    }
+  },
+  "requirements-and-acceptance": {
+    "elicitation": {
+      "context": "单工位数据录入试点",
+      "evidence": "合成观察 T-02"
+    },
+    "priorities": {
+      "requirements": [
+        {
+          "id": "R1",
+          "name": "恢复错录数据",
+          "priority": "must",
+          "rationale": "试点安全运行的必要条件"
+        },
+        {
+          "id": "R2",
+          "name": "快捷检索",
+          "priority": "should",
+          "rationale": "常用功能，当前可按编号查找"
+        },
+        {
+          "id": "R3",
+          "name": "切换主题",
+          "priority": "could",
+          "rationale": "有余量时改善阅读"
+        },
+        {
+          "id": "R4",
+          "name": "批量报表",
+          "priority": "wont",
+          "rationale": "试点仅处理单批次"
+        }
+      ]
+    },
+    "acceptance": {
+      "criteria": [
+        {
+          "requirementId": "R1",
+          "conditions": "恢复错录数据的测试场景",
+          "expected": "出现预期状态并保存证据"
+        },
+        {
+          "requirementId": "R2",
+          "conditions": "快捷检索的测试场景",
+          "expected": "出现预期状态并保存证据"
+        },
+        {
+          "requirementId": "R3",
+          "conditions": "切换主题的测试场景",
+          "expected": "出现预期状态并保存证据"
+        }
+      ]
+    },
+    "traceability": {
+      "requirements": [
+        {
+          "id": "R1",
+          "name": "恢复错录数据"
+        },
+        {
+          "id": "R2",
+          "name": "快捷检索"
+        },
+        {
+          "id": "R3",
+          "name": "切换主题"
+        }
+      ],
+      "deliverables": [
+        {
+          "id": "D1",
+          "name": "试点工具"
+        }
+      ],
+      "tests": [
+        {
+          "id": "T1",
+          "name": "恢复错录数据验收",
+          "status": "not-run"
+        },
+        {
+          "id": "T2",
+          "name": "快捷检索验收",
+          "status": "not-run"
+        },
+        {
+          "id": "T3",
+          "name": "切换主题验收",
+          "status": "not-run"
+        }
+      ],
+      "links": [
+        {
+          "requirementId": "R1",
+          "targetType": "deliverable",
+          "targetId": "D1"
+        },
+        {
+          "requirementId": "R1",
+          "targetType": "test",
+          "targetId": "T1"
+        },
+        {
+          "requirementId": "R2",
+          "targetType": "deliverable",
+          "targetId": "D1"
+        },
+        {
+          "requirementId": "R2",
+          "targetType": "test",
+          "targetId": "T2"
+        },
+        {
+          "requirementId": "R3",
+          "targetType": "deliverable",
+          "targetId": "D1"
+        },
+        {
+          "requirementId": "R3",
+          "targetType": "test",
+          "targetId": "T3"
+        }
+      ]
+    }
+  },
+  "project-health-review": {
+    "reporting": {
+      "statusDate": "2026-11-28",
+      "scope": "样机集成试点",
+      "baselineVersion": "B-1",
+      "evidence": "合成成本和进度记录"
+    },
+    "evm": {
+      "pv": 100,
+      "ev": 80,
+      "ac": 90,
+      "bac": 200,
+      "unit": "万元"
+    },
+    "risks": {
+      "probabilityLevels": [
+        "极少",
+        "较少",
+        "可能",
+        "较常见",
+        "频繁"
+      ],
+      "impactLevels": [
+        "轻微",
+        "较小",
+        "中等",
+        "严重",
+        "关键"
+      ],
+      "risks": [
+        {
+          "id": "R1",
+          "name": "试验排程冲突",
+          "probability": 2,
+          "impact": 5
+        },
+        {
+          "id": "R2",
+          "name": "记录补充",
+          "probability": 5,
+          "impact": 2
+        },
+        {
+          "id": "R3",
+          "name": "标签材料补货",
+          "probability": 2,
+          "impact": 2
+        }
+      ]
+    },
+    "actions": {
+      "analysis": "成本效率小于 1，核对返工和试验台时间",
+      "actions": [
+        {
+          "id": "A1",
+          "name": "核实偏差并安排备选试验时间",
+          "owner": "计划负责人",
+          "due": "2026-12-02"
+        }
+      ]
+    }
+  }
+}

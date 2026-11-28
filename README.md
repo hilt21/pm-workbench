@@ -3,7 +3,7 @@
 项目管理知识库与实践工作台，面向项目经理、工程师、知识工作者和 AI Agent。独立项目，无 PMI 官方认可或背书。
 
 ## Status
-Phase 1 已合并。Phase 2 知识平台与 Phase 3 交互工具已通过各自的验收。[Phase 1](evidence/PHASE1.md) · [Phase 2](evidence/PHASE2.md) · [Phase 3](evidence/PHASE3.md)
+Phase 1 已合并。Phase 2 知识平台、Phase 3 交互工具和 Phase 4 Playbooks 已通过各自的验收。[Phase 1](evidence/PHASE1.md) · [Phase 2](evidence/PHASE2.md) · [Phase 3](evidence/PHASE3.md) · [Phase 4](evidence/PHASE4.md)
 
 Approved: `hilt21/pm-workbench`; Astro + Starlight + Vue + TypeScript; local-first / GitHub Pages; code MIT, original educational content CC BY 4.0 (third-party material excluded); Chinese default with English terminology.
 
@@ -37,9 +37,15 @@ npm run --silent pmw -- run evm-calculator --input fixtures/evm-01.json --json
 npm run --silent pmw -- validate evm-input --input fixtures/evm-01.json --json
 ```
 
+使用 `npm run --silent pmw -- describe playbook:project-initiation --json` 查看工作流契约。
+
 各工具的输入和结果 Schema 由 `/pm-workbench/api/v1/tools/<id>.json` 公开。用 `--input -` 从 stdin 读取 JSON。
 
 在支持项目 `.agents/skills/` 的客户端中打开仓库根目录。OpenCode 可运行 `opencode debug skill` 检查 `earned-value-analysis` 是否可用。若客户端使用其他发现目录或 checkout 禁用了符号链接，从 [Skill 源目录](skills/earned-value-analysis/SKILL.md) 安装同一目录。Agent 验证使用合成样例，真实项目数据使用本地 CLI。
+
+## 本地工作区
+
+从 Playbooks 选择项目启动、需求与验收或项目健康评审。开始后按步骤保存输入。暂停时会保存当前编辑，重新打开可恢复。完成规则检查后填写审核人和理由，由使用者批准。修改上游步骤会使下游证据待更新。浏览器数据删除、隐私模式及换域名可能影响保存。导出 JSON 备份以便恢复。兼容的 v1 备份导入会创建新工作区。
 
 ## Contracts
 - [PRD](docs/PRD.md)

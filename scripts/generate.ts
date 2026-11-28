@@ -5,6 +5,10 @@ import { knowledgeEntrySchema, knowledgeMappingsSchema, sourceRegistrySchema } f
 import type { KnowledgeEntry } from '../schemas/knowledge.ts';
 import { findTool, toolMetadata, toolRegistry } from '../tools/registry.ts';
 import evmExample from '../fixtures/evm-01.json' with { type: 'json' };
+import { playbookMetadata, playbookRegistry } from '../playbooks/registry.ts';
+import { executePlaybook } from '../engine/playbook.ts';
+import { backupSchema } from '../schemas/workspace.ts';
+import playbookExamples from '../fixtures/playbook-examples.json' with { type: 'json' };
 import toolExamples from '../fixtures/tool-examples.json' with { type: 'json' };
 
 const preview = process.env.PMW_REVIEW_PREVIEW === '1';
@@ -76,6 +80,9 @@ function checkDependencies(id: string) {
   visited.add(id);
 }
 for (const id of entries.keys()) checkDependencies(id);
+for (const playbook of playbookRegistry) {
+  for (const step of playbook.steps) requireKnowledge(step.methodId, playbook.id + '/' + step.id);
+}
 
 const mappingKeys = new Set<string>();
 for (const mapping of mappings) {
@@ -97,7 +104,7 @@ const visibleSources = new Set(visibleMappings.map(mapping => mapping.standardId
 
 rmSync(docs, { recursive: true, force: true });
 rmSync(api, { recursive: true, force: true });
-for (const dir of [docs, api + '/methods', api + '/schemas', api + '/tools']) {
+for (const dir of [docs, api + '/methods', api + '/schemas', api + '/tools', api + '/playbooks']) {
   mkdirSync(dir, { recursive: true });
 }
 const writeJson = (path: string, data: unknown) =>
@@ -129,7 +136,7 @@ for (const { meta, body } of entries.values()) {
   writeJson('methods/' + meta.id + '.json', { ...publicEntry, body, preview });
 }
 
-writeJson('index.json', { schemaVersion: '1.1.0', preview, methods: catalog, mappings: visibleMappings, tools: toolRegistry.map(tool => tool.id) });
+writeJson('index.json', { schemaVersion: '1.1.0', preview, methods: catalog, mappings: visibleMappings, tools: toolRegistry.map(tool => tool.id), playbooks: playbookRegistry.map(playbook => playbook.id) });
 writeJson('sources.json', Object.fromEntries([...visibleSources].sort().map(id => [id, requireSource(id)])));
 writeJson('schemas/knowledge-entry.json', z.toJSONSchema(knowledgeEntrySchema, { target: 'draft-2020-12', io: 'input' }));
 const examples: Record<string, unknown> = { 'evm-calculator': evmExample, ...toolExamples };
@@ -149,5 +156,23 @@ for (const tool of toolRegistry) {
     preview,
   });
 }
+const scenarios: Record<string, unknown> = playbookExamples;
+for (const playbook of playbookRegistry) {
+  const input = 'playbook-' + playbook.id + '-input';
+  const output = 'playbook-' + playbook.id + '-result';
+  const example = scenarios[playbook.id];
+  const result = executePlaybook(playbook.id, example);
+  if (!result.ok || !playbook.outputSchema.safeParse(result).success) throw Error('Invalid Playbook example: ' + playbook.id);
+  writeJson('schemas/' + input + '.json', z.toJSONSchema(playbook.inputSchema, { io: 'input' }));
+  writeJson('schemas/' + output + '.json', z.toJSONSchema(playbook.outputSchema, { io: 'input' }));
+  writeJson('playbooks/' + playbook.id + '.json', {
+    ...playbookMetadata(playbook), href: base + '/playbooks/' + playbook.id + '/',
+    schema: '../schemas/' + input + '.json',
+    resultSchema: '../schemas/' + output + '.json',
+    cli: 'npm run --silent pmw -- playbook ' + playbook.id + ' --input <path> --json',
+    example,
+  });
+}
+writeJson('schemas/workspace-backup.json', z.toJSONSchema(backupSchema, { io: 'input' }));
 writeFileSync('public/llms.txt', '# PM Workbench\n' + (preview ? 'Review preview; not approved for production.\n' : '') +
   'Index: ' + base + '/api/v1/index.json\nRepository: https://github.com/hilt21/pm-workbench\n');
