@@ -1,0 +1,1 @@
+Original educational content in `knowledge/` is licensed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). Third-party materials, trademarks, and cited standards are excluded. No PMI endorsement or permission to reproduce its standards is implied. Draft content remains subject to review and publication gates.
