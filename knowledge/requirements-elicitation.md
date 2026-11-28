@@ -7,7 +7,7 @@ category: business-analysis
 aliases: ["Requirements elicitation","需求 elicitation","需求收集","访谈与观察"]
 lifecycle: ["initiation","planning","delivery"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["stakeholder-analysis","requirements-classification","requirements-validation"]
 sources:
   - sourceId: iiba-standard

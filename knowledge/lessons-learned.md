@@ -7,11 +7,11 @@ category: fundamentals
 aliases: ["Lessons learned","经验复盘","学习记录"]
 lifecycle: ["delivery","monitoring","closure"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["project-lifecycle","retrospective","root-cause-analysis"]
 sources:
   - sourceId: govs-002
-    locator: "Learning from experience"
+    locator: "§8.10 Learning from experience"
   - sourceId: pmi-pmp-eco-2026
     locator: "Domain II Task 10, project closure"
 ---

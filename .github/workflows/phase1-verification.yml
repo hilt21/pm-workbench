@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 12
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
+      PMW_REVIEW_PREVIEW: '0'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,8 +27,8 @@ jobs:
         run: npm test
       - name: Verify knowledge compiler and emitted schemas
         run: npm run test:content
-      - name: Build development review preview
-        run: PMW_REVIEW_PREVIEW=1 npm run build
+      - name: Build the approved catalog
+        run: npm run build
       - name: Type check TypeScript adapters and engine
         run: npm run typecheck
       - name: Install test browser

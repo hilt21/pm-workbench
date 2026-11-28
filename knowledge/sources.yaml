@@ -148,7 +148,7 @@ pmi-estimating:
   url: https://www.pmi.org/learning/library/leveraging-new-practice-standard-project-estimating-6222
   publicationDate: null
   accessedAt: "2026-11-28"
-  locator: "3-Point Technique"
+  locator: "3-Point Technique and PERT standard deviation"
   rightsStatus: reference-only
   reviewStatus: reviewed
 
@@ -156,7 +156,7 @@ govs-002:
   title: "Government Functional Standard GovS 002: Project Delivery"
   publisher: "UK Government Project Delivery"
   edition: "2.1"
-  url: https://www.gov.uk/government/publications/project-delivery-functional-standard
+  url: https://projectdelivery.gov.uk/library-products/government-functional-standard-govs-002-project-delivery/
   publicationDate: "2025-09-01"
   accessedAt: "2026-11-28"
   locator: "Principles, project management and planning and control"
@@ -307,13 +307,13 @@ iiba-standard:
   reviewStatus: reviewed
 
 iso-quality:
-  title: "Quality management principles: The foundation for success"
+  title: "Quality management principles"
   publisher: "ISO"
-  edition: "Web introduction"
-  url: https://www.iso.org/quality-management/principles
+  edition: "PUB100080 booklet"
+  url: https://www.iso.org/files/live/sites/isoorg/files/store/en/PUB100080.pdf
   publicationDate: null
   accessedAt: "2026-11-28"
-  locator: "Customer focus, process approach, improvement and evidence"
+  locator: "QMP 1, 4, 5 and 6"
   rightsStatus: reference-only
   reviewStatus: reviewed
 

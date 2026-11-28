@@ -7,7 +7,7 @@ category: business-analysis
 aliases: ["Requirements validation","需求确认","需求有效性","需求评审"]
 lifecycle: ["planning","delivery"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["business-need","requirements-traceability","acceptance-criteria"]
 sources:
   - sourceId: nasa-systems-engineering

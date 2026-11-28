@@ -12,7 +12,12 @@ test('knowledge map reaches a method in three actions and shows four dimensions'
   const index = await response.json();
   expect(index.methods).toHaveLength(40);
   expect(index.methods.map((entry: { id: string }) => entry.id).sort()).toEqual(expectedIds);
-  expect(index.mappings.length).toBeGreaterThanOrEqual(3);
+  expect(index.mappings).toHaveLength(16);
+  if (process.env.PMW_REVIEW_PREVIEW === '0') {
+    expect(index.preview).toBe(false);
+    expect(index.methods.every((entry: { reviewStatus: string }) => entry.reviewStatus === 'approved')).toBe(true);
+    expect(index.mappings.every((entry: { reviewStatus: string }) => entry.reviewStatus === 'approved')).toBe(true);
+  }
   await page.goto(home);
   await page.getByRole('main').getByRole('link', { name: '知识地图' }).press('Enter');
   await expect(page).toHaveURL(home + 'map/');

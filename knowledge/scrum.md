@@ -7,7 +7,7 @@ category: agile
 aliases: ["Scrum","Scrum framework","Sprint","经验主义"]
 lifecycle: ["planning","delivery","monitoring"]
 approaches: ["adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["product-backlog","sprint-planning","sprint-review","retrospective","definition-of-done"]
 sources:
   - sourceId: scrum-guide

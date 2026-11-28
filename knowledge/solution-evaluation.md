@@ -7,11 +7,11 @@ category: business-analysis
 aliases: ["Solution evaluation","投用效果","收益评估","方案绩效"]
 lifecycle: ["delivery","monitoring","closure"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["project-and-value","business-case","gap-analysis"]
 sources:
   - sourceId: iiba-standard
-    locator: "Solution Evaluation · Measure and Analyze Solution Performance"
+    locator: "BABOK task navigation §8.1–8.4 · Measure and analyze performance; assess limitations"
 ---
 方案评估检查已交付或试用的方案在真实约束下实现了多少预期价值，并指出需要改进的条件。
 

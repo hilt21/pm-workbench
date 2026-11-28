@@ -7,7 +7,7 @@ category: agile
 aliases: ["Agile principles","Agile Manifesto","适应式交付"]
 lifecycle: ["planning","delivery","monitoring"]
 approaches: ["adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["scrum","kanban","retrospective"]
 sources:
   - sourceId: agile-manifesto

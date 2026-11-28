@@ -7,7 +7,7 @@ category: business-analysis
 aliases: ["Gap analysis","现状与目标差距","能力差距","Current and future state"]
 lifecycle: ["initiation","planning","monitoring"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["business-need","business-case","solution-evaluation"]
 sources:
   - sourceId: iiba-standard

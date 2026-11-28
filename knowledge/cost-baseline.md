@@ -7,7 +7,7 @@ category: predictive
 aliases: ["Cost baseline","成本基线","预算基准","Time-phased budget"]
 lifecycle: ["planning","monitoring"]
 approaches: ["predictive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["work-breakdown-structure","schedule-baseline","earned-value-management"]
 sources:
   - sourceId: gao-cost

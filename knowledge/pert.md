@@ -7,7 +7,7 @@ category: predictive
 aliases: ["PERT","Three-point estimate","三点估计","加权工期"]
 lifecycle: ["planning"]
 approaches: ["predictive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["critical-path-method","risk-identification"]
 sources:
   - sourceId: pmi-estimating

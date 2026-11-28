@@ -7,7 +7,7 @@ category: agile
 aliases: ["User story","Three Cs","用户故事卡","Card Conversation Confirmation"]
 lifecycle: ["planning","delivery"]
 approaches: ["adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["requirements-elicitation","acceptance-criteria","product-backlog"]
 sources:
   - sourceId: jeffries-three-cs

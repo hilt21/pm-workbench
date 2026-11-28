@@ -7,11 +7,11 @@ category: predictive
 aliases: ["Qualitative risk analysis","风险矩阵","概率影响矩阵"]
 lifecycle: ["planning","monitoring"]
 approaches: ["predictive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["risk-identification","risk-response"]
 sources:
   - sourceId: nasa-systems-engineering
-    locator: "§6.4 Technical Risk Management, Analyze Risks"
+    locator: "§6.4.1.2.2–6.4.1.2.3 Risk identification and assessment"
 ---
 定性风险分析按团队认可的量表描述概率与影响，帮助决定先处理哪些风险。
 

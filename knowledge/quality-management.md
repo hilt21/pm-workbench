@@ -7,11 +7,11 @@ category: predictive
 aliases: ["Quality management","质量策划","质量控制","Quality assurance"]
 lifecycle: ["planning","delivery","monitoring"]
 approaches: ["predictive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["acceptance-criteria","root-cause-analysis","requirements-validation"]
 sources:
   - sourceId: iso-quality
-    locator: "Customer focus, process approach, improvement and evidence-based decisions"
+    locator: "QMP 1, 4, 5 and 6"
   - sourceId: asq-qms
     locator: "What Is a QMS and elements of a QMS"
   - sourceId: nasa-systems-engineering

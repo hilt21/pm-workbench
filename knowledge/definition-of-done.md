@@ -7,7 +7,7 @@ category: agile
 aliases: ["Definition of Done","DoD","完成标准"]
 lifecycle: ["planning","delivery","monitoring"]
 approaches: ["adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["scrum","acceptance-criteria","quality-management"]
 sources:
   - sourceId: scrum-guide

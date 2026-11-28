@@ -7,13 +7,13 @@ category: fundamentals
 aliases: ["Tailoring","方法裁剪","适应性调整"]
 lifecycle: ["initiation","planning","monitoring"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["project-lifecycle","risk-identification","lessons-learned"]
 sources:
   - sourceId: pmi-pmbok-8
     locator: "What You'll Learn · Tailor for your context"
   - sourceId: govs-002
-    locator: "Project delivery principles and proportional governance"
+    locator: "§6.2 Governance and management framework and §6.3 Life cycles"
 ---
 裁剪是根据工作性质和约束调整过程、交付节奏及管理产物。先识别需要保护的结果，再决定采用哪些做法。
 

@@ -7,13 +7,13 @@ category: fundamentals
 aliases: ["RACI","Responsibility Assignment Matrix","角色职责矩阵"]
 lifecycle: ["initiation","planning","delivery"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["project-charter","stakeholder-analysis","work-breakdown-structure"]
 sources:
   - sourceId: uk-raci
     locator: "RACI matrix role definitions"
 ---
-RACI 把任务与团队角色关联起来，说明谁执行、谁对结果负责、应咨询谁、应告知谁。
+RACI 把任务与团队角色关联起来，说明谁执行（R）、谁承担结果责任（A）、应咨询谁（C）、应告知谁（I）。
 
 ## 实操
 

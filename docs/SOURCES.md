@@ -6,7 +6,7 @@ Accessed: 2026-11-28. These are planning references, not verified citations for 
 |---|---|---|
 | pmi-pmbok-8 | [PMBOK Guide](https://www.pmi.org/standards/pmbok) | Edition baseline |
 | pmi-pmp-2026 | [New PMP exam](https://www.pmi.org/certifications/project-management-pmp/new-exam) | July 2026 version |
-| pmi-pmp-eco-2026 | [PMP ECO July 2026](https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf) | Mapping source, detailed mapping pending |
+| pmi-pmp-eco-2026 | [PMP ECO July 2026](https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf) | PMP mapping source for Phase 2 |
 | pmi-capm | [CAPM certification](https://www.pmi.org/certifications/certified-associate-capm) | Current official reference |
 | pmi-capm-eco | [CAPM ECO](https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/capm20ecofinal.pdf) | Public 2023 outline, confirm active edition before release |
 | pmi-permissions | [Permissions](https://www.pmi.org/permissions) / [FAQ](https://www.pmi.org/permissions/faq) | Copyright and branding constraints |
@@ -36,8 +36,8 @@ Exact repository activity, license and source-level integration have not been in
 | O2 | Owner confirmation needed | Code and original-content licensing | Decide separately; no PMI materials licensed by project |
 | O3 | Working assumption | Simplified Chinese default, bilingual aliases, full translation P1 | Confirm or adjust |
 | O4 | Phase 1 verify | Astro/Starlight/Vue/Zod/Node version compatibility, lockfile, JSON Schema parity | Build minimal skeleton and record versions |
-| O5 | Phase 2 verify | Pagefind mixed Chinese/English search quality | Fixed query set; alias fallback if needed |
-| O6 | Publication blocker | Rights clearance and authoritative method locators | Human review before formal publication |
+| O5 | Verified in Phase 2 | Pagefind mixed Chinese/English search quality | Re-run fixed query set on release candidate |
+| O6 | Reviewed for the Phase 2 catalog | Rights and authoritative method locators | Verify full release diff and upstream editions at G9 |
 | O7 | Phase 5 verify | Actual Agent execution environments and compatibility | Test two clients; distinguish capability from model quality |
 | O8 | Phase 1 verify | GitHub Pages project base path, CI artifact retention and permissions | Test production-like path and deployment policy |
 | O9 | Phase 1 verify | EVM numeric edge cases and completion treatment | Confirm contract and execute fixtures |
@@ -46,4 +46,4 @@ Exact repository activity, license and source-level integration have not been in
 No source access to paid PMI text was assumed. No code generation, repository creation, commit, release or publication took place in this phase.
 
 ## Owner decision addendum (2026-11-28)
-O1/O2/O3 approved: hilt21/pm-workbench, MIT code, CC BY 4.0 original knowledge, Simplified Chinese first with bilingual terminology. Phase 1 verified O4, O8 and O9 and recorded owner approval for EVM 0.1.0. Phase 2 tracks exact sources and editioned mappings in the canonical YAML. [Phase 1 evidence](../evidence/PHASE1.md) · [Source registry](../knowledge/sources.yaml) · [Proposed mappings](../knowledge/mappings.yaml)
+O1/O2/O3 approved: hilt21/pm-workbench, MIT code, CC BY 4.0 original knowledge, Simplified Chinese first with bilingual terminology. Phase 1 verified O4, O8 and O9 and recorded owner approval for EVM 0.1.0. Phase 2 records sources and editioned mappings in the canonical YAML. The delegated editorial review records the approval of all 39 additional articles and 16 mappings. [Phase 1 evidence](../evidence/PHASE1.md) · [Source registry](../knowledge/sources.yaml) · [Approved mappings](../knowledge/mappings.yaml) · [Phase 2 review](../evidence/PHASE2-REVIEW.md)

@@ -7,7 +7,7 @@ category: fundamentals
 aliases: ["Project charter","项目立项章程","Charter"]
 lifecycle: ["initiation"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["business-case","raci","stakeholder-analysis"]
 sources:
   - sourceId: pmi-charter

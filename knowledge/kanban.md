@@ -7,7 +7,7 @@ category: agile
 aliases: ["Kanban","看板管理","在制品限制","WIP","flow metrics"]
 lifecycle: ["delivery","monitoring"]
 approaches: ["adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["agile-principles","velocity","retrospective"]
 sources:
   - sourceId: kanban-guide
@@ -17,9 +17,9 @@ sources:
 
 ## 实操
 
-1. 约定工作项的开始、结束、状态和进入条件。
+1. 定义工作项的开始、结束、状态和流转规则。根据历史数据设定服务水平预期（SLE），写明完成时长和达到该时长的概率。
 2. 控制已开始未完成的在制品，优先处理超龄工作和阻塞项。
-3. 观察吞吐量、周期时间和工作项年龄，试验并复核改进。
+3. 观察四项流动指标。记录在制品数量、吞吐量（单位时间完成量）、工作项年龄（进行中工作已用时间）和周期时间（已完成工作从开始到结束的时间）。用这些指标复核改进。
 
 ## 边界
 

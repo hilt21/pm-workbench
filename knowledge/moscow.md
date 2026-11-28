@@ -7,7 +7,7 @@ category: business-analysis
 aliases: ["MoSCoW","MoSCoW prioritization","需求优先级","Must Should Could"]
 lifecycle: ["planning","delivery"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["product-backlog","business-case","acceptance-criteria"]
 sources:
   - sourceId: abc-moscow
@@ -27,4 +27,4 @@ MoSCoW 在明确的发布范围和时间窗口内，将需求分为必须、应�
 
 ## 案例
 
-试点必须能恢复错录数据，应提供快捷检索，可以提供多主题界面，批量报表留待下次。四组都有具体原因。
+试点须能恢复错录数据，否则无法安全试用。快捷检索能减少等待，暂时可用卷宗编号查找。多主题界面有余量再做。试点只处理单批次，批量报表留待下次。

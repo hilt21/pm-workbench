@@ -7,7 +7,7 @@ category: business-analysis
 aliases: ["Acceptance criteria","验收条件","Given When Then","验收测试"]
 lifecycle: ["planning","delivery","monitoring"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["user-story","definition-of-done","requirements-validation"]
 sources:
   - sourceId: pmi-capm-eco-2023

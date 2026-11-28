@@ -7,7 +7,7 @@ category: agile
 aliases: ["Retrospective","Sprint retrospective","迭代回顾","团队复盘"]
 lifecycle: ["delivery","closure"]
 approaches: ["adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["lessons-learned","scrum","root-cause-analysis"]
 sources:
   - sourceId: scrum-guide

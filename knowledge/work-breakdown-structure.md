@@ -7,7 +7,7 @@ category: predictive
 aliases: ["WBS","Work breakdown structure","工作包"]
 lifecycle: ["planning"]
 approaches: ["predictive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["scope-baseline","critical-path-method","raci"]
 sources:
   - sourceId: gao-cost

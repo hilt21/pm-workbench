@@ -7,15 +7,15 @@ category: fundamentals
 aliases: ["Project value","价值交付","项目收益"]
 lifecycle: ["initiation","monitoring"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["business-case","solution-evaluation"]
 sources:
   - sourceId: pmi-pmbok-8
     locator: "What You'll Learn · Connect projects to organizational value"
   - sourceId: govs-002
-    locator: "Project delivery principles and benefits management"
+    locator: "§7.3 Benefits management"
 ---
-项目是为实现特定结果而组织的临时工作。项目价值来自交付物投入使用后产生的可观察改善，或减少的成本和风险。
+项目是为实现特定结果而组织的临时工作。可以用交付物投入使用后产生的改善、减少的成本或降低的风险来观察项目价值。
 
 ## 实操
 

@@ -7,7 +7,7 @@ category: agile
 aliases: ["Sprint review","迭代评审","成果检查"]
 lifecycle: ["delivery","monitoring"]
 approaches: ["adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["scrum","product-backlog","retrospective","solution-evaluation"]
 sources:
   - sourceId: scrum-guide

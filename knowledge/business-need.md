@@ -7,7 +7,7 @@ category: business-analysis
 aliases: ["Business need","业务问题","问题陈述","Opportunity"]
 lifecycle: ["initiation","planning"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["project-and-value","business-case","gap-analysis"]
 sources:
   - sourceId: iiba-standard

@@ -7,7 +7,7 @@ category: agile
 aliases: ["Product backlog","产品待办列表","Backlog","PBI"]
 lifecycle: ["planning","delivery"]
 approaches: ["adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["scrum","user-story","sprint-planning","moscow"]
 sources:
   - sourceId: scrum-guide

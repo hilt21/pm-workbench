@@ -7,7 +7,7 @@ category: predictive
 aliases: ["Schedule baseline","批准进度","计划基线"]
 lifecycle: ["planning","monitoring"]
 approaches: ["predictive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["critical-path-method","change-control","earned-value-management"]
 sources:
   - sourceId: gao-schedule

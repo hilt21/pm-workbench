@@ -7,13 +7,13 @@ category: fundamentals
 aliases: ["Project life cycle","项目阶段","Lifecycle"]
 lifecycle: ["initiation","planning","delivery","monitoring","closure"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["tailoring","lessons-learned"]
 sources:
   - sourceId: govs-002
-    locator: "Project management and project life cycle"
+    locator: "§6.3 Life cycles and Annex D.2"
   - sourceId: pmi-pmbok-8
-    locator: "Overview · tailoring across delivery approaches"
+    locator: "What You'll Learn · Tailor for your context"
 ---
 生命周期描述项目从启动到交接和收尾经历的阶段。选择阶段边界时，优先看此处需要作出的决策和支撑证据。
 

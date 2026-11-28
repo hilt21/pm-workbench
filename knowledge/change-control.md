@@ -7,13 +7,13 @@ category: predictive
 aliases: ["Change control","变更请求","配置控制"]
 lifecycle: ["delivery","monitoring"]
 approaches: ["predictive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["scope-baseline","schedule-baseline","requirements-traceability"]
 sources:
   - sourceId: nasa-systems-engineering
     locator: "§6.5 Configuration Management, Configuration Change Management"
   - sourceId: govs-002
-    locator: "Planning and control · change control"
+    locator: "§7.7 Change control"
 ---
 变更控制评估对已建立基准的修改，记录决定及其实施结果。
 

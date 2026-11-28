@@ -7,15 +7,17 @@ category: predictive
 aliases: ["Risk identification","风险登记","风险事件"]
 lifecycle: ["initiation","planning","monitoring"]
 approaches: ["predictive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["qualitative-risk-analysis","risk-response"]
 sources:
   - sourceId: nasa-systems-engineering
-    locator: "§6.4 Technical Risk Management, Identify Risks"
+    locator: "§6.4.1.2.2 Identify Technical Risks"
+  - sourceId: govs-002
+    locator: "§7.6 Risk and issue management"
   - sourceId: gao-schedule
     locator: "Best Practice 8, collecting and prioritizing risk data"
 ---
-风险识别找出尚未确定的事件或情形，以及发生时对项目目标的影响。
+风险识别找出尚未确定的事件或情形，以及发生时对项目目标的影响。影响可以是威胁，也可以是机会。
 
 ## 实操
 

@@ -7,7 +7,7 @@ category: agile
 aliases: ["Velocity","Agile velocity","团队速率","故事点速率"]
 lifecycle: ["planning","monitoring"]
 approaches: ["adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["sprint-planning","kanban"]
 sources:
   - sourceId: agile-velocity

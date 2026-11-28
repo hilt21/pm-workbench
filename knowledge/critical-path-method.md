@@ -7,7 +7,7 @@ category: predictive
 aliases: ["CPM","Critical path","关键路径","总时差"]
 lifecycle: ["planning","monitoring"]
 approaches: ["predictive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["schedule-baseline","pert","work-breakdown-structure"]
 sources:
   - sourceId: gao-schedule

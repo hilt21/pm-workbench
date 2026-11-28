@@ -1,6 +1,6 @@
 # PM Workbench agent development contract
 
-Read README, docs/PRD.md, docs/ARCHITECTURE.md, docs/adr/ADR-001.md and docs/VERIFICATION.md before implementation. The Phase 1 EVM walking skeleton passed its gate and was merged. Follow the phase order in docs/MVP-BACKLOG.md and record evidence for each gate. The owner approves scope changes, major architecture changes, content, PR merges and formal releases.
+Read README, docs/PRD.md, docs/ARCHITECTURE.md, docs/adr/ADR-001.md and docs/VERIFICATION.md before implementation. The Phase 1 EVM walking skeleton passed its gate and was merged. Follow the phase order in docs/MVP-BACKLOG.md and record evidence for each gate. The owner approves scope changes, major architecture changes, PR merges and formal releases. The owner delegated project development and editorial review to Codex on 2026-11-28. Record the content reviewer, authorization, findings and source locators in repository evidence. Playbook approvals are decisions made by the user running the Playbook.
 
 ## Invariants
 

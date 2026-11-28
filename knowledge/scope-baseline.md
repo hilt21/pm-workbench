@@ -7,7 +7,7 @@ category: predictive
 aliases: ["Scope baseline","项目范围基线","范围控制"]
 lifecycle: ["planning","monitoring"]
 approaches: ["predictive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["work-breakdown-structure","change-control","acceptance-criteria"]
 sources:
   - sourceId: pmi-scope-baseline

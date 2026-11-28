@@ -7,7 +7,7 @@ category: business-analysis
 aliases: ["Requirements classification","需求层级","功能需求","非功能需求","过渡需求"]
 lifecycle: ["planning","delivery"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["business-need","requirements-elicitation","requirements-traceability"]
 sources:
   - sourceId: iiba-standard
@@ -27,4 +27,4 @@ sources:
 
 ## 案例
 
-缩短交付周期是业务需求。用户能查询版本是方案功能，95% 查询响应在两秒内是质量条件，迁移旧版本记录属于过渡工作。
+缩短交付周期是业务需求。验收人员需要确认使用的图样版本是相关方需求。提供版本查询是方案功能，95% 查询在两秒内响应是质量条件，迁移旧版本记录是过渡需求。

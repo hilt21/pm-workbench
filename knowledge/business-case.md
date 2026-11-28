@@ -7,13 +7,13 @@ category: fundamentals
 aliases: ["Business case","商业案例","五维商业论证"]
 lifecycle: ["initiation","planning"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["business-need","project-charter","solution-evaluation"]
 sources:
   - sourceId: uk-green-book
     locator: "Chapter 3, Five Case Model and options appraisal"
   - sourceId: govs-002
-    locator: "Project management and benefits management"
+    locator: "§4.3 Decision making and §7.3 Benefits management"
 ---
 商业论证帮助决策人比较可行方案，判断为解决某个问题是否值得投入。至少保留一个基准方案用于对照。
 

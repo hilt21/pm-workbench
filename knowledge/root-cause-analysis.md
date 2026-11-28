@@ -7,7 +7,7 @@ category: business-analysis
 aliases: ["RCA","Root cause analysis","原因分析","鱼骨图","Five Whys"]
 lifecycle: ["planning","monitoring","closure"]
 approaches: ["predictive","adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["quality-management","lessons-learned","gap-analysis"]
 sources:
   - sourceId: asq-rca

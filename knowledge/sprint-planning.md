@@ -7,7 +7,7 @@ category: agile
 aliases: ["Sprint planning","迭代计划","Sprint Goal","Sprint backlog"]
 lifecycle: ["planning","delivery"]
 approaches: ["adaptive","hybrid"]
-reviewStatus: in_review
+reviewStatus: approved
 related: ["scrum","product-backlog","definition-of-done","velocity"]
 sources:
   - sourceId: scrum-guide
