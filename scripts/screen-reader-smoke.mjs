@@ -1,13 +1,10 @@
 import { execFileSync } from 'node:child_process';
-import { chromium, firefox } from '@playwright/test';
+import { firefox } from '@playwright/test';
 
-const browserName = process.env.PMW_SCREEN_READER_BROWSER ?? 'chromium';
-const browser = browserName === 'firefox'
-  ? await firefox.launch({ headless: false, firefoxUserPrefs: { 'accessibility.force_disabled': -1 } })
-  : await chromium.launch({
-      headless: false,
-      args: ['--force-renderer-accessibility', '--disable-dev-shm-usage'],
-    });
+const browser = await firefox.launch({
+  headless: false,
+  firefoxUserPrefs: { 'accessibility.force_disabled': -1 },
+});
 
 function nativeKey(key) {
   execFileSync('xdotool', ['key', '--clearmodifiers', key], { timeout: 5000 });
@@ -26,13 +23,16 @@ async function activate(page) {
 
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  const base = 'http://127.0.0.1:' + (process.env.PMW_SCREEN_READER_PORT ?? '4322') + '/pm-workbench/';
+  const base = 'http://127.0.0.1:4322/pm-workbench/';
   await page.goto(base + 'tools/pert-estimation/');
   await activate(page);
   await page.getByRole('spinbutton', { name: '乐观值' }).focus();
   await page.waitForTimeout(1000);
   nativeKey('Tab');
   await page.locator('#tool-input-mostLikely:focus').waitFor({ timeout: 5000 });
+  await page.waitForTimeout(1000);
+  nativeKey('Shift+Tab');
+  await page.locator('#tool-input-optimistic:focus').waitFor({ timeout: 5000 });
   await page.waitForTimeout(1000);
   const save = page.getByRole('button', { name: '保存输入', exact: true });
   await save.focus();
@@ -46,7 +46,10 @@ try {
   await page.getByRole('textbox', { name: '工作区名称' }).focus();
   await page.waitForTimeout(1000);
   nativeKey('Tab');
-  await page.waitForTimeout(850);
+  await page.locator('#workspace-playbook:focus').waitFor({ timeout: 5000 });
+  nativeKey('Shift+Tab');
+  await page.locator('#workspace-name:focus').waitFor({ timeout: 5000 });
+  await page.waitForTimeout(1000);
 } finally {
   await browser.close();
 }
