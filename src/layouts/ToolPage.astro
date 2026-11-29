@@ -1,55 +1,13 @@
 ---
-const { title } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
----
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{title} | PM Workbench</title>
-  </head>
-  <body>
-    <a class="skip" href="#main">跳到正文</a>
-    <header><nav aria-label="主导航"><a href={base + '/'}>PM Workbench</a><a href={base + '/tools/'}>工具</a><a href={base + '/playbooks/'}>Playbooks</a><a href={base + '/for-agents/'}>For Agents</a></nav></header>
-    <main id="main">
-      <h1>{title}</h1>
-      <slot />
-    </main>
-  </body>
-</html>
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
-<style is:global>
-:root { color-scheme: light; --ink: #172033; --muted: #47556d; --bg: #fff; --surface: #f3f6fa; --border: #8491a4; --link: #1c51a3; --primary: #174589; --danger: #9b1625; }
-* { box-sizing: border-box; }
-body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
-header { border-bottom: 1px solid var(--border); }
-nav, main { width: min(100% - 2rem, 64rem); margin-inline: auto; }
-nav { display: flex; flex-wrap: wrap; gap: 1rem; padding-block: .85rem; }
-main { margin-block: 1.8rem 3rem; overflow-wrap: anywhere; }
-a { color: var(--link); text-underline-offset: .14em; }
-h1 { font-size: clamp(1.65rem, 5vw, 2.5rem); line-height: 1.18; margin-top: 0; }
-h2 { font-size: 1.3rem; margin-block: 1.7rem .6rem; }
-button, input, select, textarea { font: inherit; min-height: 2.6rem; max-width: 100%; padding: .4rem .6rem; border: 1px solid var(--border); border-radius: .35rem; color: inherit; background: var(--bg); }
-input, select, textarea { width: 100%; min-width: 0; }
-button { cursor: pointer; background: var(--primary); color: #fff; border-color: var(--primary); }
-button.secondary { color: var(--ink); background: var(--surface); border-color: var(--border); }
-button:disabled { color: var(--muted); background: var(--surface); border-color: var(--border); cursor: default; }
-:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
-.skip { position: absolute; transform: translateY(-150%); background: var(--bg); padding: .35rem; z-index: 2; }
-.skip:focus { transform: translateY(0); }
-.actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: .75rem; }
-fieldset { border: 1px solid var(--border); border-radius: .4rem; }
-summary { cursor: pointer; }
-details > :not(summary) { margin-block: .55rem; }
-dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .25rem .8rem; }
-dd { margin: 0; }
-dt { font-weight: 600; }
-.error { color: var(--danger); }
-pre { padding: .75rem; background: var(--surface); white-space: pre-wrap; overflow-wrap: anywhere; }
-.table-wrap { max-width: 100%; overflow-x: auto; margin-block: 1rem; }
-table { border-collapse: collapse; width: 100%; }
-caption { text-align: left; font-weight: 600; padding: .2rem; }
-td, th { border: 1px solid var(--border); padding: .35rem .55rem; text-align: start; }
-thead { background: var(--surface); }
-</style>
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+<StarlightPage frontmatter={{ title, description, template: 'splash', tableOfContents: false, pagefind: false }}>
+  <div class="app-content not-content"><slot /></div>
+</StarlightPage>

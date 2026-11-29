@@ -9,15 +9,15 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'PM Workbench',
-      customCss: ['./src/styles/search.css'],
+      customCss: ['./src/styles/search.css', './src/styles/workbench.css'],
+      components: {
+        Header: './src/components/WorkbenchHeader.astro',
+        Hero: './src/components/HomeHero.astro',
+      },
       defaultLocale: 'root',
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },
       sidebar: [
-        { label: '知识地图', link: '/map/' },
-        { label: '工具', link: '/tools/' },
-        { label: 'Playbooks', link: '/playbooks/' },
-        { label: 'For Agents', link: '/for-agents/' },
-        { label: 'Reference / 方法', collapsed: true, items: [{ autogenerate: { directory: 'reference' } }] },
+        { label: '方法索引', items: [{ autogenerate: { directory: 'reference' } }] },
       ],
     }),
     vue(),

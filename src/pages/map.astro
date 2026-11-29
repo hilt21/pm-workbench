@@ -1,6 +1,6 @@
 ---
 import { readFileSync } from 'node:fs';
-import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import ToolPage from '../layouts/ToolPage.astro';
 import type { KnowledgeEntry, KnowledgeMapping } from '../../schemas/knowledge.ts';
 
 type MapEntry = Pick<KnowledgeEntry, 'id' | 'title' | 'category' | 'lifecycle' | 'approaches' | 'reviewStatus'> & {
@@ -55,7 +55,7 @@ for (const mapping of mappings) {
   standard.mappings.push(mapping);
 }
 ---
-<StarlightPage frontmatter={{ title: '知识地图', pagefind: false, tableOfContents: false }}>
+<ToolPage title="知识地图" description="按知识领域、生命周期、交付方式或认证映射查找项目管理方法。">
   {preview && <p>开发审核预览。当前 {methods.length} 个条目中有 {pending} 个待审核。</p>}
   <nav class="map-nav" aria-label="地图维度">
     {dimensions.map(dimension => <a href={'#' + dimension.id}>{dimension.label}</a>)}
@@ -64,14 +64,16 @@ for (const mapping of mappings) {
   {dimensions.map(dimension => (
     <section aria-labelledby={dimension.id}>
       <h2 id={dimension.id}>{dimension.label}</h2>
-      {dimension.groups.filter(group => group.entries.length).map(group => (
-        <details>
-          <summary>{group.label} ({group.entries.length})</summary>
-          <ul>
-            {group.entries.map(entry => <li><a href={entry.href}>{entry.title}</a></li>)}
-          </ul>
-        </details>
-      ))}
+      <div class="map-groups">
+        {dimension.groups.filter(group => group.entries.length).map(group => (
+          <details>
+            <summary>{group.label} ({group.entries.length})</summary>
+            <ul>
+              {group.entries.map(entry => <li><a href={entry.href}>{entry.title}</a></li>)}
+            </ul>
+          </details>
+        ))}
+      </div>
     </section>
   ))}
   <section aria-labelledby="certification">
@@ -97,11 +99,18 @@ for (const mapping of mappings) {
       </details>
     ))}
   </section>
-</StarlightPage>
+</ToolPage>
 
 <style>
-  .map-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
-  section { margin-block-start: 2rem; }
-  details { margin-block-start: 0.5rem; }
-  summary { cursor: pointer; }
+  .map-nav { display: flex; flex-wrap: wrap; gap: .35rem .95rem; border-bottom: 1px solid var(--pm-line); }
+  .map-nav a { display: flex; align-items: center; min-height: 2.75rem; }
+  section { margin-block-start: 1.85rem; }
+  section h2 { margin-bottom: .7rem; }
+  .map-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.25rem), 1fr)); gap: .6rem; align-items: start; }
+  details { padding-inline: .85rem; background: var(--pm-panel); border: 1px solid var(--pm-line); border-radius: var(--pm-radius); }
+  details + details { margin-block-start: .55rem; }
+  .map-groups details + details { margin-block-start: 0; }
+  summary { font-weight: 620; }
+  details[open] summary { color: var(--pm-accent); border-bottom: 1px solid var(--pm-line); }
+  details a { display: inline-block; padding-block: .15rem; }
 </style>

@@ -4,11 +4,19 @@ import Workspaces from '../../components/Workspaces.vue';
 import { playbookRegistry } from '../../../playbooks/registry.ts';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<ToolPage title="Playbooks">
-  <ul>
+<ToolPage title="Playbooks" description="按步骤填写项目启动、需求验收和项目健康评审，并审核交付物。">
+  <ul class="pm-catalog playbook-catalog" role="list">
     {playbookRegistry.map(playbook => (
-      <li><a href={base + '/playbooks/' + playbook.id + '/'}>{playbook.title}</a> · {playbook.goal}</li>
+      <li class="pm-card-link">
+        <a class="pm-card-title" href={base + '/playbooks/' + playbook.id + '/'}>{playbook.title}<span class="pm-arrow" aria-hidden="true">→</span></a>
+        <p class="pm-card-detail">{playbook.goal}</p>
+      </li>
     ))}
   </ul>
   <Workspaces client:load />
 </ToolPage>
+
+<style>
+  .playbook-catalog { list-style: none; margin-block: 0 1.25rem; padding: 0; }
+  .playbook-catalog li { margin: 0; }
+</style>

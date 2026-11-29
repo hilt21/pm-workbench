@@ -1,8 +1,23 @@
 <script setup lang="ts">
-import {computed,ref} from 'vue';
-import {runEvm} from '../../schemas/evm.ts';
-const fields=[['pv','PV 计划价值'],['ev','EV 挣值'],['ac','AC 实际成本'],['bac','BAC 完工预算']] as const;
-const values=ref({pv:'100',ev:'80',ac:'90',bac:'200',unit:'万元'});
+import { computed, ref } from 'vue';
+import sample from '../../fixtures/evm-01.json';
+import { EvmInputSchema, runEvm } from '../../schemas/evm.ts';
+import { downloadJson } from '../lib/download-json.ts';
+import { viewEvmResult } from '../lib/evm-result-view.ts';
+
+const fields = [
+  ['pv', 'PV 计划价值'],
+  ['ev', 'EV 挣值'],
+  ['ac', 'AC 实际成本'],
+  ['bac', 'BAC 完工预算'],
+] as const;
+type Field = typeof fields[number][0] | 'unit';
+
+const example = {
+  pv: String(sample.pv), ev: String(sample.ev), ac: String(sample.ac),
+  bac: String(sample.bac), unit: sample.unit,
+};
+const values = ref({ ...example });
 
 function parseAmount(input: string) {
   const text = input.trim();
@@ -10,92 +25,104 @@ function parseAmount(input: string) {
   return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text) ? Number(text) : NaN;
 }
 
-const result = computed(() => runEvm({
+const input = computed(() => ({
   ...Object.fromEntries(fields.map(([id]) => [id, parseAmount(values.value[id])])),
   unit: values.value.unit,
 }));
-
-const metricLabels = [
-  ['cv', 'CV 成本偏差', true],
-  ['sv', 'SV 进度偏差', true],
-  ['cpi', 'CPI 成本绩效指数', false],
-  ['spi', 'SPI 进度绩效指数', false],
-  ['eac', 'EAC 预测完工成本', true],
-  ['actualCostAtCompletion', 'AC 实际成本（完工情形）', true],
-] as const;
-const warningMessages: Record<string, string> = {
-  ZERO_AC: 'AC 为 0，CPI 未定义。',
-  ZERO_PV: 'PV 为 0，SPI 未定义。',
-  REVIEW_BASELINE: 'PV 为 0 且 EV 大于 0，请核对基准和报告日期。',
-  EAC_UNAVAILABLE: '当前 CPI 无法用于预测完工成本。',
-};
-const decimal = new Intl.NumberFormat('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const visibleMetrics = computed(() => {
-  const outcome = result.value;
-  if (!outcome.ok) return [];
-
-  return metricLabels
-    .filter(([key]) => key !== (outcome.completed ? 'eac' : 'actualCostAtCompletion'))
-    .map(([key, label, hasUnit]) => {
-      const amount = outcome.metrics[key];
-      const unit = hasUnit ? ` ${outcome.inputs.unit}` : '';
-      return { key, label, value: amount === null ? '未定义' : `${decimal.format(amount)}${unit}` };
-    });
-});
-
+const result = computed(() => runEvm(input.value));
+const view = computed(() => result.value.ok ? viewEvmResult(result.value) : null);
 const resultJson = computed(() => JSON.stringify(result.value, null, 2));
-function download() {
-  const url = URL.createObjectURL(new Blob([resultJson.value], { type: 'application/json' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'evm-result.json';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
+const fieldErrors = computed<Partial<Record<Field, string>>>(() => {
+  if (result.value.ok) return {};
+  if (result.value.validation.code === 'BASELINE_MISMATCH') {
+    return { bac: 'PV 和 EV 均不得超过 BAC。请核对获批基准。' };
+  }
+  const parsed = EvmInputSchema.safeParse(input.value);
+  if (parsed.success) return {};
+  return Object.fromEntries(parsed.error.issues.map(({ path }) => {
+    const field = path[0] as Field;
+    const message = field === 'unit' ? '请输入金额单位，例如万元。'
+      : values.value[field].trim() ? '请输入大于或等于 0 的有限数字。' : '请输入金额。';
+    return [field, message];
+  }));
+});
 </script>
 
 <template>
-  <form class="tool" @submit.prevent>
-    <p>请使用同一范围、报告日期及获批基准。输入保留在当前页面内存中，刷新恢复示例。</p>
-    <div class="inputs">
-      <label v-for="[id, label] in fields" :key="id" :for="id">
-        {{ label }}
-        <input :id="id" v-model="values[id]" inputmode="decimal" autocomplete="off" />
-      </label>
-      <label for="unit">金额单位<input id="unit" v-model="values.unit" autocomplete="off" /></label>
-    </div>
-    <section aria-live="polite">
-      <template v-if="result.ok">
-        <dl>
-          <template v-for="metric in visibleMetrics" :key="metric.key">
-            <dt>{{ metric.label }}</dt>
-            <dd>{{ metric.value }}</dd>
-          </template>
-        </dl>
-        <p v-if="result.completed">请根据项目记录核实是否完工，以及最终成本。</p>
-        <p v-else>条件性 EAC 假设未来成本效率等于当前 CPI。</p>
-        <ul v-if="result.warnings.length">
-          <li v-for="code in result.warnings" :key="code">{{ warningMessages[code] ?? code }}</li>
-        </ul>
-      </template>
-      <p v-else role="alert">{{ result.validation.message }}</p>
+  <div class="pm-split">
+    <section class="pm-panel" aria-labelledby="evm-input">
+      <h2 id="evm-input">输入项目数据</h2>
+      <p class="pm-muted">已载入示例。可直接修改，刷新页面会恢复示例。</p>
+      <form class="evm-input-grid" novalidate @submit.prevent>
+        <div v-for="[id, label] in fields" :key="id" class="evm-field">
+          <label :for="id">{{ label }}</label>
+          <input :id="id" v-model="values[id]" inputmode="decimal" autocomplete="off"
+            :aria-invalid="fieldErrors[id] ? 'true' : undefined"
+            :aria-describedby="fieldErrors[id] ? id + '-error' : undefined" />
+          <p v-if="fieldErrors[id]" :id="id + '-error'" class="pm-error field-error">{{ fieldErrors[id] }}</p>
+        </div>
+        <div class="evm-field">
+          <label for="unit">金额单位</label>
+          <input id="unit" v-model="values.unit" autocomplete="off"
+            :aria-invalid="fieldErrors.unit ? 'true' : undefined"
+            :aria-describedby="fieldErrors.unit ? 'unit-error' : undefined" />
+          <p v-if="fieldErrors.unit" id="unit-error" class="pm-error field-error">{{ fieldErrors.unit }}</p>
+        </div>
+      </form>
+      <div class="actions">
+        <button class="secondary" type="button" @click="values = { ...example }">恢复示例</button>
+      </div>
     </section>
-    <button type="button" @click="download">导出结果 JSON</button>
-    <details>
-      <summary>结构化结果</summary>
-      <pre data-testid="result">{{ resultJson }}</pre>
-    </details>
-  </form>
+    <section class="pm-panel" aria-labelledby="evm-result">
+      <h2 id="evm-result">成本与进度结果</h2>
+      <div aria-live="polite">
+        <template v-if="view">
+          <dl class="evm-summary">
+            <dt>{{ view.facts.at(-1)!.label }}</dt>
+            <dd>{{ view.facts.at(-1)!.value }}</dd>
+          </dl>
+          <p v-if="view.forecast" class="forecast">{{ view.forecast }}</p>
+          <dl class="evm-metrics">
+            <div v-for="metric in view.facts.slice(0, -1)" :key="metric.key">
+              <dt>{{ metric.label }}</dt>
+              <dd>{{ metric.value }}</dd>
+            </div>
+          </dl>
+          <p class="pm-muted">{{ view.assumption }}</p>
+          <ul v-if="view.warnings.length" class="evm-warnings">
+            <li v-for="warning in view.warnings" :key="warning">{{ warning }}</li>
+          </ul>
+        </template>
+        <p v-else class="pm-error pm-note" role="alert">
+          {{ Object.keys(fieldErrors).length ? '请修正标出的字段。' : '数值超出计算范围，请检查输入的金额和单位。' }}
+        </p>
+      </div>
+      <div class="actions">
+        <button type="button" :disabled="!result.ok" @click="downloadJson(result, 'evm-result.json')">导出结果 JSON</button>
+      </div>
+      <details>
+        <summary>结构化结果</summary>
+        <pre data-testid="result">{{ resultJson }}</pre>
+      </details>
+    </section>
+  </div>
 </template>
 
 <style scoped>
-.tool { max-width: 48rem; margin: auto; }
-.inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
-label { display: grid; gap: .3rem; }
-input, button { font: inherit; padding: .65rem; max-width: 100%; box-sizing: border-box; }
-button { cursor: pointer; margin-bottom: .5rem; }
-dl { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem; overflow-wrap: anywhere; }
-dd { margin: 0; text-align: right; }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.evm-input-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-block: 1.15rem; }
+.evm-field { display: grid; align-content: start; gap: .25rem; min-width: 0; }
+.evm-field input { font-variant-numeric: tabular-nums; }
+.evm-field .field-error { margin: 0; line-height: 1.45; font-size: .88rem; }
+.evm-summary { padding: .85rem 1rem; margin-block: .75rem .4rem; border-radius: var(--pm-radius); background: var(--pm-accent-soft); }
+.evm-summary dt { font-size: .94rem; color: var(--pm-muted); }
+.evm-summary dd { margin: 0; font-size: clamp(1.75rem, 3.15vw, 2.55rem); font-weight: 670; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.forecast { font-weight: 630; }
+.evm-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: .9rem; border-top: 1px solid var(--pm-line); }
+.evm-metrics div { padding: .65rem .4rem .65rem 0; border-bottom: 1px solid var(--pm-line); }
+.evm-metrics dt { color: var(--pm-muted); font-size: .87rem; }
+.evm-metrics dd { margin: 0; font-size: 1.2rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.evm-warnings { padding-block: .55rem; background: var(--pm-warn-soft); color: var(--pm-warn); }
+@media (max-width: 23rem) {
+  .evm-input-grid { grid-template-columns: minmax(0, 1fr); }
+}
 </style>

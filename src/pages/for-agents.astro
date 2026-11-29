@@ -7,22 +7,51 @@ const index = JSON.parse(readFileSync('public/api/v1/index.json', 'utf8'));
 const skills: { id: string; href: string | null }[] = index.skills.map((id: string) =>
   JSON.parse(readFileSync('public/api/v1/skills/' + id + '.json', 'utf8')));
 ---
-<ToolPage title="For Agents">
-  <p>通过结构化索引查找领域知识、工具和 Playbook。CLI 在调用方的 checkout 中执行。</p>
-  <ul>
-    <li><a href={base + '/llms.txt'}>llms.txt</a></li>
-    <li><a href={base + '/api/v1/index.json'}>知识、工具、Playbook 与 Skill 索引</a></li>
-    <li><a href="https://github.com/hilt21/pm-workbench">源仓库与安装步骤</a></li>
-  </ul>
-  <h2>Agent Skills</h2>
-  <ul>
-    {skills.map(skill => (
-      <li>
-        <a href={base + '/api/v1/skills/' + skill.id + '.json'}>{skill.id}</a>
-        {skill.href && <> · <a href={skill.href}>SKILL.md</a></>}
-      </li>
-    ))}
-  </ul>
-  <p>在仓库根目录安装锁定依赖后运行合成场景。CLI 的交付物进入待人工审核状态。</p>
-  <pre>npm run --silent pmw -- playbook project-initiation --example --json</pre>
+<ToolPage title="For Agents" description="通过结构化索引发现知识、工具和 Playbook，在本地运行 CLI。">
+  <p class="page-lede">通过结构化索引查找方法与工具，在本地运行 CLI，生成待人工审核的交付物。</p>
+  <div class="pm-split">
+    <section class="pm-panel" aria-labelledby="agent-index">
+      <h2 id="agent-index">发现接口</h2>
+      <ul>
+        <li><a href={base + '/llms.txt'}>llms.txt</a></li>
+        <li><a href={base + '/api/v1/index.json'}>知识、工具、Playbook 与 Skill 索引</a></li>
+        <li><a href="https://github.com/hilt21/pm-workbench">源仓库与安装步骤</a></li>
+      </ul>
+    </section>
+    <section class="pm-panel" aria-labelledby="agent-skills">
+      <h2 id="agent-skills">Agent Skills</h2>
+      <ul>
+        {skills.map(skill => (
+          <li>
+            <a href={base + '/api/v1/skills/' + skill.id + '.json'}>{skill.id}</a>
+            {skill.href && <> · <a href={skill.href}>SKILL.md</a></>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+  <section class="cli-example" aria-labelledby="agent-example">
+    <h2 id="agent-example">运行项目启动示例</h2>
+    <pre id="agent-example-command">npm run --silent pmw -- playbook project-initiation --example --json</pre>
+    <button class="secondary" id="copy-agent-example" type="button">复制命令</button>
+    <p class="pm-status" role="status" id="copy-agent-status"></p>
+  </section>
 </ToolPage>
+
+<script>
+  document.getElementById('copy-agent-example')?.addEventListener('click', async () => {
+    const command = document.getElementById('agent-example-command')!;
+    const status = document.getElementById('copy-agent-status')!;
+    try {
+      await navigator.clipboard.writeText(command.textContent!.trim());
+      status.textContent = '已复制命令。';
+    } catch {
+      status.textContent = '请选中命令并复制。';
+    }
+  });
+</script>
+
+<style>
+  .cli-example { margin-block-start: 1.65rem; }
+  .cli-example pre { margin-block: .75rem; }
+</style>

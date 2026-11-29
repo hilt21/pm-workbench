@@ -10,6 +10,17 @@ export type InputShape = {
   minItems?: number;
 };
 
+export type FieldIssue = { path: (string | number)[]; message: string };
+
+export function describeInputIssue(code: string, message: string) {
+  if (code !== 'INVALID_INPUT') return message;
+  if (message.includes('received undefined')) return '请填写此字段。';
+  if (message.includes('expected number')) return '请输入有效数字，核对允许的范围。';
+  if (message.includes('expected array') || message.includes('array to have')) return '请核对记录数量和格式。';
+  if (message.includes('ISO date')) return '请输入有效日期，格式为 YYYY-MM-DD。';
+  return '请核对该字段的格式与长度。';
+}
+
 export const fieldLabels: Record<string, string> = {
   unit: '单位', activities: '活动', id: 'ID', name: '名称', duration: '工期', predecessors: '前置活动 ID',
   optimistic: '乐观值', mostLikely: '最可能值', pessimistic: '悲观值',

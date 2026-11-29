@@ -1,0 +1,39 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { readFileSync } from 'node:fs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const catalog = JSON.parse(readFileSync('public/api/v1/index.json', 'utf8'));
+const entries = [
+  { title: '知识地图', href: 'map/', description: `${catalog.methods.length} 个方法，按知识领域、生命周期和交付方式查找。` },
+  { title: '工具', href: 'tools/', description: `${catalog.tools.length} 项工具，计算挣值、关键路径并检查需求追溯。` },
+  { title: 'Playbooks', href: 'playbooks/', description: `${catalog.playbooks.length} 个流程，在浏览器里保存工作区并审核交付物。` },
+];
+---
+<StarlightPage frontmatter={{
+  title: '项目管理工作台',
+  description: '查找项目管理方法，计算绩效，按步骤完成可审核的项目交付物。',
+  template: 'splash',
+  pagefind: false,
+  tableOfContents: false,
+  hero: { title: '项目管理工作台' },
+}}>
+  <section class="app-content home-directory not-content" aria-labelledby="resources-heading">
+    <h2 id="resources-heading">项目管理资源</h2>
+    <ul class="pm-catalog" role="list">
+      {entries.map(entry => (
+        <li class="pm-card-link">
+          <a class="pm-card-title" href={base + '/' + entry.href}>{entry.title}<span class="pm-arrow" aria-hidden="true">→</span></a>
+          <p class="pm-card-detail">{entry.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</StarlightPage>
+
+<style>
+  .home-directory { margin-block: clamp(2.75rem, 5vw, 5rem) 2rem; padding-top: 1.65rem; border-top: 1px solid var(--pm-line); }
+  .home-directory h2 { margin-bottom: 1rem; }
+  .home-directory ul { margin: 0; padding: 0; list-style: none; }
+  .home-directory li { margin: 0; }
+</style>
